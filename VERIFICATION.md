@@ -10,6 +10,8 @@
 | Stadium capacity | FIFA host-cities page | Returned only page metadata, no capacities. |
 | | [Wikipedia: 2027 FIFA Women's World Cup](https://en.wikipedia.org/wiki/2027_FIFA_Women%27s_World_Cup), Venues section | Capacities taken from here; stored with `capacitySource: "Wikipedia"` and shown as "approx." on the site. |
 
+| Airports (city guide, added in v2) | [OurAirports open data](https://ourairports.com/data/) (`airports.csv`, fetched 12 Dec 2026 from its GitHub mirror) | IATA codes, names and coordinates for GIG, SDU, GRU, CGH, BSB, CNF, FOR, POA, REC, SSA. Distances computed, not sourced. |
+
 Flags in `data/tournament.json`: `meta.scheduleVerified = false`, `meta.rankingVerified = false`.
 
 ## Seed values changed

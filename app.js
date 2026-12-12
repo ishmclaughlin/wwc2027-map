@@ -10,6 +10,8 @@
   const STAGE = { r16: "Round of 16", qf: "Quarter-final", sf: "Semi-final", bronze: "Bronze final", final: "Final" };
   const RANK_LABEL = "FIFA/Coca-Cola Women's World Ranking, 7 December 2026";
   const DESKTOP = window.matchMedia("(min-width: 900px)");
+  const LABEL_LEFT = ["sao"];
+  const STORE_KEY = "wwc27map.team"; // team id, or "none" for "just exploring"
 
   let D, venues, teams, placeholders, phByContender, map, markers = {}, travelLayer, openVenue = null;
   const state = { groups: new Set(), venues: new Set(), teams: new Set(), dates: new Set(), ko: false, tz: "brt", tab: "matches", teamQuery: "" };
@@ -18,6 +20,10 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const gstyle = (g) => `--gcol:${GCOL[g]};--gtext:${GTXT[g]}`;
   const bDate = (m) => m.kickoff.slice(0, 10); // Brazil calendar date (stored with -03:00)
+  const store = {
+    get() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) { /* private mode */ } },
+  };
 
   fetch("data/tournament.json")
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -36,36 +42,52 @@
     buildMap();
     buildFilters();
     buildFooter();
+    buildOnboarding();
     bindControls();
+
+    const saved = store.get();
+    if (saved && teams[saved]) state.teams.add(saved);
     render();
+    if (saved && teams[saved]) fitTeam(saved);
+    if (!saved) openOnboarding();
   }
 
   /* ---------- rendering helpers ---------- */
   const rankPill = (t) => `<span class="rank" role="img" title="${RANK_LABEL}" aria-label="${RANK_LABEL}: number ${t.rank}">#${t.rank}</span>`;
   const flag = (t) => `<span class="fi fi-${esc(t.flag)}" aria-hidden="true"></span>`;
-  function teamHtml(id) {
+  const gtag = (g) => `<span class="gtag" style="${gstyle(g)}" aria-label="Group ${g}">${g}</span>`;
+  const stageTag = (m) => `<span class="stage-tag">${STAGE[m.stage]}</span>`;
+
+  // Inline team (compact lists: venue card)
+  function teamInline(id) {
     if (teams[id]) { const t = teams[id]; return `<span class="team">${flag(t)}${esc(t.name)} ${rankPill(t)}</span>`; }
-    const p = placeholders[id];
-    const [a, b] = p.contenders.map((c) => teams[c]);
+    const [a, b] = placeholders[id].contenders.map((c) => teams[c]);
     return `<span class="team">Winner ${flag(a)}${esc(a.name)} ${rankPill(a)} / ${flag(b)}${esc(b.name)} ${rankPill(b)}</span>`;
   }
-  const gtag = (g) => `<span class="gtag" style="${gstyle(g)}" aria-label="Group ${g}">${g}</span>`;
+  // One row of a match card (larger flags, one team per row)
+  function teamRow(id) {
+    if (teams[id]) { const t = teams[id]; return `<span class="m-row">${flag(t)}<span>${esc(t.name)}</span>${rankPill(t)}</span>`; }
+    const [a, b] = placeholders[id].contenders.map((c) => teams[c]);
+    return `<span class="m-row"><span class="po-label">Winner of play-off</span>
+      <span class="alt">${flag(a)}${esc(a.name)} ${rankPill(a)}</span><span class="sep">/</span><span class="alt">${flag(b)}${esc(b.name)} ${rankPill(b)}</span></span>`;
+  }
 
   function timeParts(m) {
-    if (state.tz === "brt") return { time: m.kickoff.slice(11, 16) + " BRT", shift: "" };
+    if (state.tz === "brt") return { time: m.kickoff.slice(11, 16), zone: "BRT", shift: "" };
     const d = new Date(m.kickoff);
-    const fmt = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+    const parts = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).formatToParts(d);
+    const zone = (parts.find((p) => p.type === "timeZoneName") || {}).value || "";
+    const time = parts.filter((p) => p.type !== "timeZoneName").map((p) => p.value).join("").trim();
     const localDate = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
     const diff = Math.round((Date.parse(localDate) - Date.parse(bDate(m))) / 864e5);
-    const shift = diff ? `<span class="shift" title="Local calendar date differs from the Brazil date">${diff > 0 ? "+" : "−"}${Math.abs(diff)} day</span>` : "";
-    return { time: fmt.format(d), shift };
+    const shift = diff ? `<span class="shift" title="Your local calendar date differs from the Brazil date">${diff > 0 ? "+" : "−"}${Math.abs(diff)} day</span>` : "";
+    return { time, zone, shift };
   }
   function fmtBrDate(iso, opts) {
     return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "UTC" }, opts)).format(new Date(iso + "T12:00:00Z"));
   }
 
   /* ---------- filtering ---------- */
-  // Which selected contenders make this match an "if qualified" match.
   function matchTeamHit(m) {
     if (m.stage !== "group") return { ok: false, iq: false };
     let ok = false, iq = false;
@@ -88,44 +110,53 @@
     return true;
   }
   const visible = () => D.matches.filter((m) => passes(m));
+  const slotOf = (id) => (teams[id].status === "playoff" ? phByContender[id] : id);
+  const teamMatches = (id) => D.matches.filter((m) => m.stage === "group" && (m.home === slotOf(id) || m.away === slotOf(id)));
 
   /* ---------- map ---------- */
   function buildMap() {
-    map = L.map("map", {
-      minZoom: 4, maxZoom: 14, zoomSnap: 0.25,
-      maxBounds: [[-36, -77], [8, -28]], maxBoundsViscosity: 0.9,
-    });
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    map = L.map("map", { minZoom: 4, maxZoom: 14, zoomSnap: 0.25, maxBounds: [[-36, -77], [8, -28]], maxBoundsViscosity: 0.9 });
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19, subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
     }).addTo(map);
     fitVenues();
     D.venues.forEach((v) => {
       const mk = L.marker([v.lat, v.lng], { icon: venueIcon(v, 0), keyboard: true, title: `${v.city}: ${v.stadium}`, riseOnHover: true });
-      mk.bindTooltip(esc(v.city), { permanent: true, direction: "right", offset: [16, 0], className: "city" });
+      const left = LABEL_LEFT.includes(v.id); // presentation only: avoids label overlap between nearby cities
+      mk.bindTooltip(esc(v.city), { permanent: true, direction: left ? "left" : "right", offset: [left ? -18 : 18, 0], className: "city" });
       mk.on("click", () => openVenueCard(v.id));
       mk.addTo(map);
       markers[v.id] = mk;
     });
     travelLayer = L.layerGroup().addTo(map);
-    map.on("popupclose", () => { openVenue = null; });
+    map.on("popupclose", () => { openVenue = null; markOpen(); });
     DESKTOP.addEventListener("change", () => { closeSheet(); map.closePopup(); map.invalidateSize(); });
   }
-  function fitVenues() {
-    map.fitBounds(L.latLngBounds(D.venues.map((v) => [v.lat, v.lng])), { padding: DESKTOP.matches ? [40, 40] : [14, 14] });
+  const pad = () => (DESKTOP.matches ? [48, 48] : [14, 14]);
+  function fitVenues() { map.fitBounds(L.latLngBounds(D.venues.map((v) => [v.lat, v.lng])), { padding: pad() }); }
+  function fitTeam(id) {
+    const pts = teamMatches(id).map((m) => [venues[m.venue].lat, venues[m.venue].lng]);
+    if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: DESKTOP.matches ? [90, 90] : [36, 36], maxZoom: 6 });
   }
   function venueIcon(v, n) {
+    const s = n ? Math.min(28 + n * 2, 46) : 26;
+    const open = openVenue && openVenue.vid === v.id;
     return L.divIcon({
-      className: "vm" + (n ? "" : " zero"),
+      className: "vm" + (n ? "" : " zero") + (open ? " open" : ""),
       html: `<div class="vm-circle" aria-hidden="true">${n}</div>`,
-      iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16],
+      iconSize: [s, s], iconAnchor: [s / 2, s / 2], popupAnchor: [0, -s / 2],
     });
   }
+  let lastCounts = {};
   function updateMarkers(list) {
-    const counts = {};
-    list.forEach((m) => (counts[m.venue] = (counts[m.venue] || 0) + 1));
+    lastCounts = {};
+    list.forEach((m) => (lastCounts[m.venue] = (lastCounts[m.venue] || 0) + 1));
+    markOpen();
+  }
+  function markOpen() {
     D.venues.forEach((v) => {
-      const n = counts[v.id] || 0, mk = markers[v.id];
+      const n = lastCounts[v.id] || 0, mk = markers[v.id];
       mk.setIcon(venueIcon(v, n));
       const el = mk.getElement();
       if (el) el.setAttribute("aria-label", `${v.city}, ${v.stadium}: ${n} matching match${n === 1 ? "" : "es"}`);
@@ -137,29 +168,29 @@
     const v = venues[vid];
     const total = D.matches.filter((m) => m.venue === vid).length;
     const list = visible().filter((m) => m.venue === vid);
-    const cap = v.capacity ? (v.capacitySource === "FIFA" ? "" : "approx. ") + v.capacity.toLocaleString("en-GB") : "not available";
-    const capNote = v.capacity && v.capacitySource !== "FIFA" ? ` <span class="muted">(${esc(v.capacitySource)})</span>` : "";
+    const approx = v.capacitySource !== "FIFA";
+    const cap = v.capacity ? `${approx ? "<small>approx.</small> " : ""}${v.capacity.toLocaleString("en-GB")}${approx ? ` <small>(${esc(v.capacitySource)})</small>` : ""}` : "<small>not available</small>";
+    const air = (v.airports || []).map((a) =>
+      `<li><span class="iata">${esc(a.iata)}</span><span>${esc(a.name)}</span><span class="km">${a.distanceKm.toLocaleString("en-GB", { maximumFractionDigits: 0 })} km</span></li>`).join("");
     const items = list.length
-      ? list.map((m) => `<li class="vc-match${m.no === hlNo ? " hl" : ""}" data-no="${m.no}">${matchLine(m)}</li>`).join("")
+      ? list.map((m) => `<li class="vc-match${m.no === hlNo ? " hl" : ""}" data-no="${m.no}">${vcMatch(m)}</li>`).join("")
       : `<li class="empty">No matches here under the current filters.</li>`;
     return `<div class="vc">
       <h2 id="${headingId}">${esc(v.stadium)}</h2>
       <p class="aka">Also known as ${esc(v.aka)}</p>
       <p class="loc">${esc(v.city)}, ${esc(v.state)}</p>
-      <dl><dt>Capacity</dt><dd>${cap}${capNote}</dd><dt>Matches hosted</dt><dd>${total} in the tournament</dd></dl>
+      <dl class="vc-stats"><div class="vc-stat"><dt>Capacity</dt><dd>${cap}</dd></div><div class="vc-stat"><dt>Matches hosted</dt><dd>${total} <small>in the tournament</small></dd></div></dl>
+      ${air ? `<h3>Getting there: nearest airports</h3><ul class="vc-air">${air}</ul><p class="vc-air-note">Straight-line distance to the stadium; by road it is further.</p>` : ""}
       <h3>${list.length} match${list.length === 1 ? "" : "es"} under current filters</h3>
-      <ul>${items}</ul></div>`;
+      <ul class="vc-matches">${items}</ul></div>`;
   }
-  function matchLine(m) {
+  function vcMatch(m) {
     const tp = timeParts(m);
-    const tag = m.stage === "group" ? gtag(m.group) : `<span class="stage-tag">${STAGE[m.stage]}</span>`;
+    const tag = m.stage === "group" ? gtag(m.group) : stageTag(m);
     const iq = matchTeamHit(m).iq ? ` <span class="iq">if qualified</span>` : "";
-    return `<span class="m-top"><span>${fmtBrDate(bDate(m), { day: "numeric", month: "short" })}</span><span class="m-time">${esc(tp.time)}</span>${tp.shift}${tag}<span>Match ${m.no}</span>${iq}</span>
-      <span class="m-teams">${teamsLine(m)}</span>`;
-  }
-  function teamsLine(m) {
-    if (m.stage === "group") return `${teamHtml(m.home)}<span class="vs">v</span>${teamHtml(m.away)}`;
-    return `${esc(m.homeLabel)}<span class="vs">v</span>${esc(m.awayLabel)}`;
+    const teamsHtml = m.stage === "group" ? `${teamInline(m.home)} <span class="muted">v</span> ${teamInline(m.away)}` : `${esc(m.homeLabel)} <span class="muted">v</span> ${esc(m.awayLabel)}`;
+    return `<span class="vm-top"><span>${fmtBrDate(bDate(m), { weekday: "short", day: "numeric", month: "short" })}</span><b>${esc(tp.time)} ${esc(tp.zone)}</b>${tp.shift}${tag}<span>Match ${m.no}</span>${iq}</span>
+      <span class="vm-teams">${teamsHtml}</span>`;
   }
 
   function openVenueCard(vid, hlNo) {
@@ -167,7 +198,7 @@
     const v = venues[vid];
     if (DESKTOP.matches) {
       closeSheet();
-      L.popup({ maxWidth: 320, autoPanPadding: [30, 30] })
+      L.popup({ maxWidth: 340, maxHeight: Math.max(240, Math.round(map.getSize().y * 0.62)), autoPanPadding: [20, 20] })
         .setLatLng([v.lat, v.lng]).setContent(venueCardHtml(vid, hlNo, "popup-title")).openOn(map);
       openVenue = { vid, hlNo };
       const hl = document.querySelector(".leaflet-popup .vc-match.hl");
@@ -179,12 +210,20 @@
       if (hl) hl.scrollIntoView({ block: "nearest" });
       $("#sheet-close").focus({ preventScroll: true });
     }
+    markOpen();
   }
   function closeSheet() { $("#sheet").hidden = true; }
   function refreshVenueCard() {
     if (!openVenue) return;
-    if (DESKTOP.matches && map.hasLayer && document.querySelector(".leaflet-popup")) openVenueCard(openVenue.vid, openVenue.hlNo);
+    if (DESKTOP.matches && document.querySelector(".leaflet-popup")) openVenueCard(openVenue.vid, openVenue.hlNo);
     else if (!$("#sheet").hidden) openVenueCard(openVenue.vid, openVenue.hlNo);
+  }
+  function showMatch(no) {
+    const m = D.matches.find((x) => x.no === no);
+    if (!DESKTOP.matches) window.scrollTo({ top: 0, behavior: "smooth" });
+    const v = venues[m.venue];
+    map.setView([v.lat, v.lng], Math.max(map.getZoom(), 6), { animate: false });
+    openVenueCard(m.venue, m.no);
   }
 
   function haversine(a, b) {
@@ -198,22 +237,96 @@
     const el = $("#travel");
     if (state.teams.size !== 1) { el.hidden = true; return; }
     const id = [...state.teams][0];
-    const slot = teams[id].status === "playoff" ? phByContender[id] : id;
-    const ms = D.matches.filter((m) => m.stage === "group" && (m.home === slot || m.away === slot));
-    const pts = ms.map((m) => venues[m.venue]);
+    const pts = teamMatches(id).map((m) => venues[m.venue]);
     let km = 0;
     for (let i = 1; i < pts.length; i++) km += haversine(pts[i - 1], pts[i]);
-    L.polyline(pts.map((p) => [p.lat, p.lng]), { color: "#1b1f24", weight: 3, dashArray: "8 8", opacity: 0.85, interactive: false }).addTo(travelLayer);
+    L.polyline(pts.map((p) => [p.lat, p.lng]), { color: "#0f1b2d", weight: 3, dashArray: "2 9", lineCap: "round", opacity: 0.9, interactive: false }).addTo(travelLayer);
     pts.forEach((p, i) => {
       L.marker([p.lat, p.lng], {
-        icon: L.divIcon({ className: "stop", html: `<span>${i + 1}</span>`, iconSize: [20, 20], iconAnchor: [-6, 26] }),
+        icon: L.divIcon({ className: "stop", html: `<span>${i + 1}</span>`, iconSize: [22, 22], iconAnchor: [-4, 30] }),
         interactive: false, keyboard: false,
       }).addTo(travelLayer);
     });
     const t = teams[id];
     const iq = t.status === "playoff" ? " (if qualified)" : "";
-    el.innerHTML = `<strong>${esc(t.name)}${iq}:</strong> ${Math.round(km).toLocaleString("en-GB")} km straight-line travel between group-stage venues (${pts.map((p) => esc(p.city)).join(" → ")}).`;
+    el.innerHTML = `<strong>${flag(t)} ${esc(t.name)}${iq}</strong>: ${Math.round(km).toLocaleString("en-GB")} km straight-line travel across the group stage (${pts.map((p) => esc(p.city)).join(" → ")}).`;
     el.hidden = false;
+  }
+
+  /* ---------- hero: next match ---------- */
+  function renderHero(list) {
+    const now = Date.now();
+    const one = state.teams.size === 1 ? teams[[...state.teams][0]] : null;
+    const pool = one ? teamMatches(one.id) : list;
+    const m = pool.find((x) => Date.parse(x.kickoff) > now);
+    const el = $("#hero");
+    if (!m) { el.innerHTML = ""; return; }
+    const days = Math.ceil((Date.parse(m.kickoff) - now) / 864e5);
+    const cd = days > 1 ? `in ${days} days` : days === 1 ? "tomorrow" : "today";
+    const tp = timeParts(m);
+    const v = venues[m.venue];
+    const label = one ? `${esc(one.name)}'s next match${one.status === "playoff" ? " (if qualified)" : ""}` : "Next match";
+    const tag = m.stage === "group" ? `Group ${m.group} · Matchday ${m.matchday}` : STAGE[m.stage];
+    const rowsHtml = m.stage === "group"
+      ? [m.home, m.away].map((id) => heroTeam(id)).join("")
+      : `<span class="hero-team">${esc(m.homeLabel)}</span><span class="hero-team">${esc(m.awayLabel)}</span>`;
+    el.innerHTML = `<button type="button" class="hero" data-no="${m.no}">
+      <span class="hero-k"><span>${label}</span><span class="cd">${cd}</span></span>
+      <span class="hero-teams">${rowsHtml}</span>
+      <span class="hero-meta"><strong>${fmtBrDate(bDate(m), { weekday: "long", day: "numeric", month: "long" })} · ${esc(tp.time)} ${esc(tp.zone)}</strong> ${tp.shift}</span>
+      <span class="hero-meta">${esc(v.stadium)}, ${esc(v.city)}</span>
+      <span class="hero-meta hero-sub">${tag} · Match ${m.no}</span></button>`;
+  }
+  function heroTeam(id) {
+    if (teams[id]) { const t = teams[id]; return `<span class="hero-team">${flag(t)}${esc(t.name)} ${rankPill(t)}</span>`; }
+    const [a, b] = placeholders[id].contenders.map((c) => teams[c]);
+    return `<span class="hero-team"><span class="po-label" style="font-size:.75rem;font-weight:600;width:100%">Winner of play-off</span>${flag(a)}${esc(a.name)} <span style="opacity:.7">/</span> ${flag(b)}${esc(b.name)}</span>`;
+  }
+
+  /* ---------- onboarding: "Which team do you follow?" ---------- */
+  function buildOnboarding() {
+    renderObGrid("");
+    $("#ob-search").addEventListener("input", (e) => renderObGrid(e.target.value));
+    $("#ob-grid").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pick]"); if (!b) return;
+      e.preventDefault();
+      chooseTeam(b.dataset.pick);
+      $("#onboard").close("picked");
+    });
+    $("#onboard").addEventListener("close", () => {
+      const rv = $("#onboard").returnValue;
+      if (rv !== "picked" && !store.get()) store.set("none");
+      $("#team-pick").focus({ preventScroll: true });
+    });
+    $("#team-pick").addEventListener("click", openOnboarding);
+  }
+  function renderObGrid(q) {
+    q = q.trim().toLowerCase();
+    const list = D.teams.slice().sort((a, b) => a.name.localeCompare(b.name)).filter((t) => !q || t.name.toLowerCase().includes(q));
+    $("#ob-grid").innerHTML = list.length ? list.map((t) =>
+      `<button type="button" class="ob-team" data-pick="${t.id}">${flag(t)}<span><span class="nm">${esc(t.name)}</span><span class="sm">Group ${t.group} · #${t.rank}${t.status === "playoff" ? " · play-off" : ""}</span></span></button>`).join("")
+      : `<p class="empty">No team matches “${esc(q)}”.</p>`;
+  }
+  function openOnboarding() {
+    const dlg = $("#onboard");
+    $("#ob-search").value = ""; renderObGrid("");
+    dlg.returnValue = "";
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  function chooseTeam(id) {
+    store.set(id);
+    state.teams.clear(); state.teams.add(id);
+    state.groups.clear(); state.venues.clear(); state.dates.clear();
+    setTab("matches");
+    map.closePopup(); closeSheet();
+    render();
+    fitTeam(id);
+  }
+  function updateTeamPick() {
+    const saved = store.get();
+    const t = saved && teams[saved];
+    $("#team-pick-label").innerHTML = t ? `${flag(t)} ${esc(t.name)}` : "Pick your team";
+    $("#team-pick").setAttribute("aria-label", t ? `Your team: ${t.name}. Change team` : "Pick the team you follow");
   }
 
   /* ---------- filters UI ---------- */
@@ -230,7 +343,7 @@
       .filter((t) => !q || t.name.toLowerCase().includes(q) || t.id.toLowerCase().includes(q));
     $("#f-team").innerHTML = list.length ? list.map((t) =>
       `<button type="button" class="team-btn" data-t="${t.id}" aria-pressed="${state.teams.has(t.id)}">${flag(t)}<span>${esc(t.name)}</span>${rankPill(t)}${t.status === "playoff" ? '<span class="po">play-off</span>' : ""}</button>`).join("")
-      : `<p class="empty" style="padding:8px 10px;margin:0">No team matches “${esc(q)}”.</p>`;
+      : `<p class="empty" style="padding:8px 12px;margin:0">No team matches “${esc(q)}”.</p>`;
   }
   function renderDates() {
     const end = state.ko ? "2027-07-25" : "2027-07-08";
@@ -241,12 +354,12 @@
     $("#f-date").innerHTML = days.map((iso) => {
       const n = counts[iso] || 0;
       const label = fmtBrDate(iso, { weekday: "long", day: "numeric", month: "long" });
-      return `<button type="button" class="day${n ? "" : " zero"}${iso > "2027-07-08" ? " ko" : ""}" data-d="${iso}" aria-pressed="${state.dates.has(iso)}" aria-label="${label}, ${n} match${n === 1 ? "" : "es"}">
-        ${fmtBrDate(iso, { weekday: "short" })}<b>${fmtBrDate(iso, { day: "numeric" })}</b>${fmtBrDate(iso, { month: "short" })}<span class="n">${n}</span></button>`;
+      return `<button type="button" class="day${n ? "" : " zero"}${iso > "2027-07-08" ? " ko" : ""}" data-d="${iso}" aria-pressed="${state.dates.has(iso)}" aria-label="${label}, ${n} match${n === 1 ? "" : "es"}">${fmtBrDate(iso, { weekday: "short" })}<b>${fmtBrDate(iso, { day: "numeric" })}</b>${fmtBrDate(iso, { month: "short" })}<br><span class="n">${n}</span></button>`;
     }).join("");
   }
   function toggleIn(set, v) { set.has(v) ? set.delete(v) : set.add(v); }
 
+  let setTab = () => {};
   function bindControls() {
     $("#f-group").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) { toggleIn(state.groups, b.dataset.g); render(); } });
     $("#f-venue").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { toggleIn(state.venues, b.dataset.v); render(); } });
@@ -255,7 +368,7 @@
     $("#team-search").addEventListener("input", (e) => { state.teamQuery = e.target.value; renderTeamList(); });
     $("#clear").addEventListener("click", () => {
       state.groups.clear(); state.venues.clear(); state.teams.clear(); state.dates.clear();
-      state.teamQuery = ""; $("#team-search").value = "";
+      state.teamQuery = ""; $("#team-search").value = ""; renderTeamList();
       map.closePopup(); closeSheet(); fitVenues(); render();
     });
     const setTz = (tz) => { state.tz = tz; $("#tz-brt").setAttribute("aria-pressed", tz === "brt"); $("#tz-local").setAttribute("aria-pressed", tz === "local"); render(); };
@@ -268,7 +381,7 @@
       render();
     });
     const tabs = [$("#tab-matches"), $("#tab-groups")];
-    const setTab = (t) => {
+    setTab = (t) => {
       state.tab = t;
       tabs.forEach((b) => { const on = b.id === "tab-" + t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
       $("#results").hidden = t !== "matches"; $("#groups").hidden = t !== "groups";
@@ -282,21 +395,18 @@
     });
     $("#match-list").addEventListener("click", (e) => {
       const b = e.target.closest("[data-no]"); if (!b) return;
-      const m = D.matches.find((x) => x.no === +b.dataset.no);
       document.querySelectorAll(".match.hl").forEach((x) => x.classList.remove("hl"));
       b.classList.add("hl");
-      if (!DESKTOP.matches) window.scrollTo({ top: 0, behavior: "smooth" });
-      const v = venues[m.venue];
-      map.setView([v.lat, v.lng], Math.max(map.getZoom(), 6), { animate: true });
-      openVenueCard(m.venue, m.no);
+      showMatch(+b.dataset.no);
     });
+    $("#hero").addEventListener("click", (e) => { const b = e.target.closest("[data-no]"); if (b) showMatch(+b.dataset.no); });
     $("#groups").addEventListener("click", (e) => {
       const b = e.target.closest("[data-team]"); if (!b) return;
       state.teams.clear(); state.teams.add(b.dataset.team);
-      setTab("matches"); render(); $("#results").focus();
+      setTab("matches"); render(); fitTeam(b.dataset.team); $("#results").focus();
     });
-    $("#sheet-close").addEventListener("click", () => { closeSheet(); openVenue = null; });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) { closeSheet(); openVenue = null; } });
+    $("#sheet-close").addEventListener("click", () => { closeSheet(); openVenue = null; markOpen(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) { closeSheet(); openVenue = null; markOpen(); } });
   }
 
   /* ---------- main render ---------- */
@@ -305,20 +415,18 @@
     const total = D.matches.filter((m) => state.ko || m.stage === "group").length;
     $("#count").textContent = `${list.length} of ${total} matches`;
     const nActive = state.groups.size + state.venues.size + state.teams.size + state.dates.size;
-    $("#active-count").textContent = nActive ? `(${nActive} active)` : "";
+    $("#active-count").textContent = nActive ? String(nActive) : "";
 
     document.querySelectorAll("#f-group [data-g]").forEach((b) => b.setAttribute("aria-pressed", state.groups.has(b.dataset.g)));
     document.querySelectorAll("#f-venue [data-v]").forEach((b) => b.setAttribute("aria-pressed", state.venues.has(b.dataset.v)));
     document.querySelectorAll("#f-team [data-t]").forEach((b) => b.setAttribute("aria-pressed", state.teams.has(b.dataset.t)));
     renderDates();
 
-    // knockout note
     const note = $("#ko-note");
     if (state.ko && state.teams.size) { note.textContent = "Knockout matches are hidden while a team filter is active."; note.hidden = false; }
     else if (state.ko && state.groups.size) { note.textContent = "With a group filter, only round-of-16 ties involving that group are shown; later rounds appear when no group or team filter is active."; note.hidden = false; }
     else note.hidden = true;
 
-    // match list grouped by Brazil date
     let html = "", cur = "";
     for (const m of list) {
       const d = bDate(m);
@@ -327,7 +435,9 @@
     }
     $("#match-list").innerHTML = html || `<p class="empty">No matches fit these filters.</p>`;
 
+    renderHero(list);
     renderGroups();
+    updateTeamPick();
     updateMarkers(list);
     updateTravel();
     refreshVenueCard();
@@ -336,23 +446,28 @@
   function cardHtml(m) {
     const v = venues[m.venue], tp = timeParts(m), ko = m.stage !== "group";
     const iq = matchTeamHit(m).iq ? `<span class="iq">if qualified</span>` : "";
-    const tag = ko ? `<span class="stage-tag">${STAGE[m.stage]}</span>` : gtag(m.group);
-    const md = ko ? "" : `<span>Matchday ${m.matchday}</span>`;
+    const tag = ko ? stageTag(m) : gtag(m.group);
+    const md = ko ? "" : `<span class="dotsep">Matchday ${m.matchday}</span>`;
+    const rows = ko
+      ? `<span class="m-label">${esc(m.homeLabel)}</span><span class="m-label">${esc(m.awayLabel)}</span>`
+      : teamRow(m.home) + teamRow(m.away);
     return `<button type="button" class="match${ko ? " ko" : ""}" data-no="${m.no}" ${ko ? "" : `style="${gstyle(m.group)}"`}>
-      <span class="m-top"><span class="m-time">${esc(tp.time)}</span>${tp.shift}${tag}<span>Match ${m.no}</span>${md}${iq}</span>
-      <span class="m-teams">${teamsLine(m)}</span>
-      <span class="m-venue">${esc(v.stadium)}, ${esc(v.city)}</span></button>`;
+      <span class="m-when"><span class="m-time">${esc(tp.time)}</span><span class="m-tz">${esc(tp.zone)}</span>${tp.shift}</span>
+      <span class="m-body">${rows}
+        <span class="m-meta">${tag}<span>Match ${m.no}</span>${md}${iq}</span>
+        <span class="m-venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${esc(v.stadium)}, ${esc(v.city)}</span>
+      </span></button>`;
   }
 
   function renderGroups() {
     $("#groups").innerHTML = `<div class="gtables">${GROUPS.map((g) => {
       const slots = D.teams.filter((t) => t.group === g && t.status === "qualified").sort((a, b) => a.pot - b.pot);
       const p = D.placeholders.find((x) => x.group === g);
-      const rows = slots.map((t) => `<li><button type="button" class="tlink" data-team="${t.id}"><span class="team">${flag(t)}${esc(t.name)}</span></button> ${rankPill(t)}${t.host ? ' <span class="muted">(hosts)</span>' : ""}</li>`);
+      const rows = slots.map((t) => `<li><button type="button" class="tlink" data-team="${t.id}"><span class="team">${flag(t)}${esc(t.name)}</span></button> ${rankPill(t)}${t.host ? ' <span class="muted">hosts</span>' : ""}</li>`);
       if (p) rows.push(`<li><span class="po-row">Play-off winner, decided 23 Feb – 6 Mar 2027</span>${p.contenders.map((c) => {
         const t = teams[c];
         return `<button type="button" class="tlink" data-team="${t.id}"><span class="team">${flag(t)}${esc(t.name)}</span></button> ${rankPill(t)}`;
-      }).join(" / ")}</li>`);
+      }).join(' <span class="muted">/</span> ')}</li>`);
       return `<section class="gtable" style="${gstyle(g)}"><h3>${gtag(g)} Group ${g}</h3><ul>${rows.join("")}</ul></section>`;
     }).join("")}</div>`;
   }
@@ -368,6 +483,6 @@
       <p>Schedule and draw: FIFA, 11 December 2026. Rankings: FIFA/Coca-Cola Women's World Ranking, 7 December 2026. Three teams to be decided by play-offs, 23 February to 6 March 2027.</p>
       ${warn.length ? `<p class="warn">Not yet verified: ${warn.join("; ")}. See VERIFICATION.md in the repository.</p>` : ""}
       <p>Sources: ${src}</p>
-      <p>Data as of ${esc(m.dataAsOf)}. Venue capacities marked “approx.” come from Wikipedia. Map © OpenStreetMap contributors.</p>`;
+      <p>Data as of ${esc(m.dataAsOf)}. Capacities marked “approx.” come from Wikipedia. Airport distances are straight-line. Map data © OpenStreetMap contributors, tiles © CARTO.</p>`;
   }
 })();

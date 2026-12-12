@@ -8,7 +8,7 @@ An interactive map of Brazil showing every group-stage match of the FIFA Women's
 
 | File | Purpose |
 |---|---|
-| `index.html`, `styles.css`, `app.js` | The site. Plain static files, no build step. Leaflet 1.9.4 and flag-icons 7.2.3 load from jsDelivr; tiles from OpenStreetMap. |
+| `index.html`, `styles.css`, `app.js` | The site. Plain static files, no build step. Leaflet 1.9.4 and flag-icons 7.2.3 load from jsDelivr; basemap tiles from CARTO (Voyager style, OpenStreetMap data). |
 | `data/tournament.json` | All venues, teams, play-off placeholders and 64 matches. `app.js` has no hard-coded match or team data. |
 | `scripts/validate.mjs` | Data checks (Node, no dependencies): `node scripts/validate.mjs` |
 | `VERIFICATION.md` | What was checked against FIFA, what was not. |
@@ -21,6 +21,9 @@ Run locally: `python3 -m http.server` in this folder, then open http://localhost
 - Filters (all multi-select; OR within a filter, AND across filters): group, location, team (searchable, includes the six play-off contenders), date.
 - Selecting exactly one team draws its group-stage route with numbered stops and straight-line (haversine) distance.
 - "Brazil time (BRT)" / "My time" switch; "Show knockout rounds" switch.
+- First visit asks "Which team do you follow?" (flag grid, or "Just exploring"). The choice is remembered in this browser and can be changed from the header button.
+- A "Next match" card at the top of the panel (your team's next match once picked), with a countdown.
+- City guide in every venue card: nearest airports with IATA code and straight-line distance to the stadium.
 
 ## Decisions
 
@@ -40,3 +43,13 @@ Run locally: `python3 -m http.server` in this folder, then open http://localhost
 - **Groups tab ordering** lists the four slots by draw pot (pot 1 first, play-off slot last).
 - **Mobile**: the map stays pinned at the top (45% of the viewport) while the panel scrolls beneath; filters start collapsed.
 - No FIFA emblem, logo, mascot, trophy imagery or typeface is used.
+
+### v2 (12 December 2026)
+
+- **Basemap changed from OpenStreetMap standard tiles to CARTO Voyager** for a softer, more readable map (still OpenStreetMap data; attribution to both). CARTO's free basemaps are intended for non-commercial use, which fits this fan site. To switch back, change the tile URL in `buildMap()` in `app.js`.
+- **Onboarding is one optional step** ("Which team do you follow?"). Picking a team sets the team filter, fits the map to that team's three venues and shows the route. "Just exploring" or closing the dialog skips it. The choice is stored in `localStorage` only (key `wwc27map.team`); nothing is sent anywhere.
+- **Next-match card**: the first upcoming match in the current selection (or the picked team's next match), counted down from the viewer's clock. It disappears once all matches are in the past.
+- **City guide**: airports with scheduled passenger service only (Belo Horizonte's Pampulha has none, so only Confins is listed; Campinas–Viracopos is left out for São Paulo as it is ~90 km away). Coordinates and IATA codes come from OurAirports open data. Distances are **straight-line** from the airport reference point to the stadium pin, rounded to the nearest km; road distance is longer. `scripts/validate.mjs` recomputes each distance and checks it.
+- **Venue markers** now scale slightly with the number of matching matches, and the open venue is outlined in gold.
+- **São Paulo's map label sits to the left** of its marker so it does not collide with Rio de Janeiro's at low zoom (presentation setting in `app.js`, not data).
+- On mobile the map is now at least 360 px tall (about 45-50% of a phone screen) so all eight venues fit at the minimum zoom of 4.

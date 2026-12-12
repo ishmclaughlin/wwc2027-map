@@ -36,8 +36,13 @@
    {
     "label": "Wikipedia: 2027 FIFA Women's World Cup (venue capacities)",
     "url": "https://en.wikipedia.org/wiki/2027_FIFA_Women%27s_World_Cup"
+   },
+   {
+    "label": "OurAirports open data (airport codes and coordinates)",
+    "url": "https://ourairports.com/data/"
    }
-  ]
+  ],
+  "airportNote": "Airports with scheduled passenger service. Distance is straight-line (great-circle) from the airport reference point to the stadium pin; road distance is longer."
  },
  "venues": [
   {
@@ -49,7 +54,23 @@
    "lat": -22.9122,
    "lng": -43.2302,
    "capacity": 73139,
-   "capacitySource": "Wikipedia"
+   "capacitySource": "Wikipedia",
+   "airports": [
+    {
+     "iata": "GIG",
+     "name": "Rio de Janeiro–Galeão International (Tom Jobim)",
+     "lat": -22.809999,
+     "lng": -43.250557,
+     "distanceKm": 11.6
+    },
+    {
+     "iata": "SDU",
+     "name": "Santos Dumont (domestic)",
+     "lat": -22.910397,
+     "lng": -43.16282,
+     "distanceKm": 6.9
+    }
+   ]
   },
   {
    "id": "sao",
@@ -60,7 +81,23 @@
    "lat": -23.5453,
    "lng": -46.4742,
    "capacity": 48905,
-   "capacitySource": "Wikipedia"
+   "capacitySource": "Wikipedia",
+   "airports": [
+    {
+     "iata": "GRU",
+     "name": "São Paulo–Guarulhos International",
+     "lat": -23.431274,
+     "lng": -46.469954,
+     "distanceKm": 12.7
+    },
+    {
+     "iata": "CGH",
+     "name": "Congonhas (domestic)",
+     "lat": -23.627657,
+     "lng": -46.654601,
+     "distanceKm": 20.5
+    }
+   ]
   },
   {
    "id": "bsb",
@@ -71,7 +108,16 @@
    "lat": -15.7835,
    "lng": -47.8992,
    "capacity": 69910,
-   "capacitySource": "Wikipedia"
+   "capacitySource": "Wikipedia",
+   "airports": [
+    {
+     "iata": "BSB",
+     "name": "Brasília International (Presidente Juscelino Kubitschek)",
+     "lat": -15.869167,
+     "lng": -47.920834,
+     "distanceKm": 9.8
+    }
+   ]
   },
   {
    "id": "bho",
@@ -82,7 +128,16 @@
    "lat": -19.8658,
    "lng": -43.9711,
    "capacity": 66658,
-   "capacitySource": "Wikipedia"
+   "capacitySource": "Wikipedia",
+   "airports": [
+    {
+     "iata": "CNF",
+     "name": "Belo Horizonte–Confins International (Tancredo Neves)",
+     "lat": -19.63571,
+     "lng": -43.966928,
+     "distanceKm": 25.6
+    }
+   ]
   },
   {
    "id": "for",
@@ -93,7 +148,16 @@
    "lat": -3.8072,
    "lng": -38.5225,
    "capacity": 57867,
-   "capacitySource": "Wikipedia"
+   "capacitySource": "Wikipedia",
+   "airports": [
+    {
+     "iata": "FOR",
+     "name": "Fortaleza International (Pinto Martins)",
+     "lat": -3.776177,
+     "lng": -38.533197,
+     "distanceKm": 3.6
+    }
+   ]
   },
   {
    "id": "poa",
@@ -104,7 +168,16 @@
    "lat": -30.0654,
    "lng": -51.2358,
    "capacity": 50848,
-   "capacitySource": "Wikipedia"
+   "capacitySource": "Wikipedia",
+   "airports": [
+    {
+     "iata": "POA",
+     "name": "Porto Alegre International (Salgado Filho)",
+     "lat": -29.993984,
+     "lng": -51.167482,
+     "distanceKm": 10.3
+    }
+   ]
   },
   {
    "id": "rec",
@@ -115,7 +188,16 @@
    "lat": -8.0407,
    "lng": -35.0082,
    "capacity": 45440,
-   "capacitySource": "Wikipedia"
+   "capacitySource": "Wikipedia",
+   "airports": [
+    {
+     "iata": "REC",
+     "name": "Recife International (Guararapes–Gilberto Freyre)",
+     "lat": -8.12747,
+     "lng": -34.922961,
+     "distanceKm": 13.5
+    }
+   ]
   },
   {
    "id": "ssa",
@@ -126,7 +208,16 @@
    "lat": -12.9788,
    "lng": -38.5043,
    "capacity": 47915,
-   "capacitySource": "Wikipedia"
+   "capacitySource": "Wikipedia",
+   "airports": [
+    {
+     "iata": "SSA",
+     "name": "Salvador International (Deputado Luís Eduardo Magalhães)",
+     "lat": -12.908611,
+     "lng": -38.322498,
+     "distanceKm": 21.2
+    }
+   ]
   }
  ],
  "teams": [

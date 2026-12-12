@@ -69,6 +69,19 @@ for (const x of d.teams) if (!Number.isInteger(x.rank) || x.rank < 1) fail(`team
 for (const v of d.venues)
   if (!(v.lat >= -34 && v.lat <= 6 && v.lng >= -74 && v.lng <= -34)) fail(`venue ${v.id}: coordinates outside Brazil`);
 
+// city guide: airports
+for (const v of d.venues) {
+  if (!Array.isArray(v.airports) || !v.airports.length) { fail(`venue ${v.id}: no airports listed`); continue; }
+  for (const a of v.airports) {
+    if (!/^[A-Z]{3}$/.test(a.iata || "")) fail(`venue ${v.id}: bad IATA code ${a.iata}`);
+    if (!(a.lat >= -34 && a.lat <= 6 && a.lng >= -74 && a.lng <= -34)) fail(`airport ${a.iata}: coordinates outside Brazil`);
+    const r = Math.PI / 180, h = Math.sin((a.lat - v.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(v.lat * r) * Math.sin((a.lng - v.lng) * r / 2) ** 2;
+    const km = 2 * 6371 * Math.asin(Math.sqrt(h));
+    if (Math.abs(km - a.distanceKm) > 0.5) fail(`airport ${a.iata}: distanceKm ${a.distanceKm} but computed ${km.toFixed(1)}`);
+    if (km > 60) fail(`airport ${a.iata}: ${km.toFixed(0)} km from ${v.id}, implausibly far`);
+  }
+}
+
 for (const w of warnings) console.log("WARN  " + w);
 for (const e of errors) console.log("FAIL  " + e);
 console.log(errors.length ? `\n${errors.length} check(s) failed` : `\nAll checks passed (${d.matches.length} matches, ${warnings.length} warning(s))`);
