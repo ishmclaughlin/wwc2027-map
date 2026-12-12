@@ -25,7 +25,7 @@
     set(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) { /* private mode */ } },
   };
 
-  fetch("data/tournament.json")
+  fetch("data/tournament.json?v=4")
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(init)
     .catch((e) => { $("#match-list").innerHTML = `<p class="empty">Could not load match data (${esc(e.message)}).</p>`; });
