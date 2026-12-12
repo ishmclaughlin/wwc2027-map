@@ -25,7 +25,7 @@
     set(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) { /* private mode */ } },
   };
 
-  fetch("data/tournament.json?v=4")
+  fetch("data/tournament.json?v=5")
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(init)
     .catch((e) => { $("#match-list").innerHTML = `<p class="empty">Could not load match data (${esc(e.message)}).</p>`; });
@@ -187,6 +187,7 @@
       <dl class="vc-stats"><div class="vc-stat"><dt>Capacity</dt><dd>${cap}</dd></div><div class="vc-stat"><dt>Matches hosted</dt><dd>${total} <small>${nGroup} group, ${total - nGroup} knockout</small></dd></div></dl>
       ${air ? `<h3>Getting there: nearest airports</h3><ul class="vc-air">${air}</ul><p class="vc-air-note">Straight-line distance to the stadium; by road it is further.</p>` : ""}
       <h3>Full schedule at this venue</h3>${outNote}
+      ${state.venues.size === 1 && state.venues.has(vid) && !state.teams.size ? "" : `<button type="button" class="vc-filter" data-city="${vid}">Show only ${esc(v.city)} in the match list</button>`}
       <ul class="vc-matches">${items}</ul></div>`;
   }
   function vcMatch(m) {
@@ -362,17 +363,41 @@
       return `<button type="button" class="day${n ? "" : " zero"}${iso > "2027-07-08" ? " ko" : ""}" data-d="${iso}" aria-pressed="${state.dates.has(iso)}" aria-label="${label}, ${n} match${n === 1 ? "" : "es"}">${fmtBrDate(iso, { weekday: "short" })}<b>${fmtBrDate(iso, { day: "numeric" })}</b>${fmtBrDate(iso, { month: "short" })}<br><span class="n">${n}</span></button>`;
     }).join("");
   }
+  function pickVenue(vid) {
+    if (state.teams.size) state.teams.clear();
+    toggleIn(state.venues, vid);
+    render();
+  }
+  function renderPills() {
+    const pills = [];
+    state.teams.forEach((id) => pills.push([`t:${id}`, `${flag(teams[id])} ${esc(teams[id].name)}`]));
+    state.venues.forEach((id) => pills.push([`v:${id}`, esc(venues[id].city)]));
+    state.groups.forEach((g) => pills.push([`g:${g}`, `Group ${g}`]));
+    [...state.dates].sort().forEach((d) => pills.push([`d:${d}`, fmtBrDate(d, { day: "numeric", month: "short" })]));
+    $("#active-pills").innerHTML = pills.map(([k, label]) =>
+      `<button type="button" class="apill" data-rm="${k}" aria-label="Remove filter: ${label.replace(/<[^>]+>/g, "").trim()}">${label}<span aria-hidden="true">×</span></button>`).join("");
+    $("#active-pills").hidden = !pills.length;
+    $("#clear").hidden = !pills.length;
+  }
   function toggleIn(set, v) { set.has(v) ? set.delete(v) : set.add(v); }
 
   let setTab = () => {};
   function bindControls() {
     $("#f-group").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) { toggleIn(state.groups, b.dataset.g); render(); } });
-    $("#f-venue").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { toggleIn(state.venues, b.dataset.v); render(); } });
-    $("#f-team").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { toggleIn(state.teams, b.dataset.t); render(); } });
+    // City and team filters replace each other (a team plus an unrelated city would show nothing).
+    $("#f-venue").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { pickVenue(b.dataset.v); } });
+    $("#f-team").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { if (!state.teams.has(b.dataset.t)) state.venues.clear(); toggleIn(state.teams, b.dataset.t); render(); } });
+    $("#active-pills").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rm]"); if (!b) return;
+      const [k, v] = b.dataset.rm.split(":");
+      ({ g: state.groups, v: state.venues, t: state.teams, d: state.dates })[k].delete(v);
+      render();
+    });
     $("#f-date").addEventListener("click", (e) => { const b = e.target.closest("[data-d]"); if (b) { toggleIn(state.dates, b.dataset.d); render(); } });
     $("#team-search").addEventListener("input", (e) => { state.teamQuery = e.target.value; renderTeamList(); });
     $("#clear").addEventListener("click", () => {
       state.groups.clear(); state.venues.clear(); state.teams.clear(); state.dates.clear();
+      store.set("none"); // forget the remembered team so the full tournament shows on the next visit too
       state.teamQuery = ""; $("#team-search").value = ""; renderTeamList();
       map.closePopup(); closeSheet(); fitVenues(); render();
     });
@@ -407,8 +432,13 @@
     $("#hero").addEventListener("click", (e) => { const b = e.target.closest("[data-no]"); if (b) showMatch(+b.dataset.no); });
     $("#groups").addEventListener("click", (e) => {
       const b = e.target.closest("[data-team]"); if (!b) return;
-      state.teams.clear(); state.teams.add(b.dataset.team);
+      state.teams.clear(); state.venues.clear(); state.teams.add(b.dataset.team);
       setTab("matches"); render(); fitTeam(b.dataset.team); $("#results").focus();
+    });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-city]"); if (!b) return;
+      state.teams.clear(); state.groups.clear(); state.dates.clear(); state.venues.clear(); state.venues.add(b.dataset.city);
+      setTab("matches"); render();
     });
     $("#sheet-close").addEventListener("click", () => { closeSheet(); openVenue = null; markOpen(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) { closeSheet(); openVenue = null; markOpen(); } });
@@ -416,6 +446,10 @@
 
   /* ---------- main render ---------- */
   function render() {
+    // Once the remembered team is no longer selected (deselected, replaced by a city, or cleared), forget it,
+    // so it does not re-apply itself on the next visit.
+    const saved = store.get();
+    if (saved && teams[saved] && !state.teams.has(saved)) store.set("none");
     const list = visible();
     const total = D.matches.filter((m) => koOn() || m.stage === "group").length;
     $("#count").textContent = `${list.length} of ${total} matches`;
@@ -441,6 +475,7 @@
     }
     $("#match-list").innerHTML = html || `<p class="empty">No matches fit these filters.</p>`;
 
+    renderPills();
     renderHero(list);
     renderGroups();
     updateTeamPick();

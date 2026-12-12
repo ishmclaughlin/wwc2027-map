@@ -255,3 +255,14 @@ legend { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-
 @media (max-width: 420px) { .ob-grid { grid-template-columns: 1fr 1fr; } .ob-inner { padding: 22px 14px 16px; } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Active filter pills + show-all */
+.btn-all { border: 0; background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+.btn-all:hover { background: var(--ink-2); }
+.active-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 12px; }
+.apill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--brand-soft); color: #08402e; border-radius: 999px; padding: 3px 6px 3px 10px; font-size: .8rem; font-weight: 600; }
+.apill .fi { border-radius: 2px; }
+.apill span { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(15,27,45,.1); font-size: .9rem; line-height: 1; }
+.apill:hover span { background: var(--ink); color: #fff; }
+.vc-filter { margin: 2px 0 8px; border: 1px solid var(--brand); color: var(--brand); background: #fff; border-radius: 999px; padding: 4px 12px; font-size: .78rem; font-weight: 650; }
+.vc-filter:hover { background: var(--brand-soft); }
