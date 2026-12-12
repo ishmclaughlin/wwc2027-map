@@ -1,0 +1,1156 @@
+{
+ "meta": {
+  "dataAsOf": "2026-12-12",
+  "rankingDate": "2026-12-07",
+  "scheduleVerified": false,
+  "rankingVerified": false,
+  "rankingVerifiedTeams": [
+   "ESP",
+   "ENG",
+   "GER",
+   "USA",
+   "NED",
+   "SWE",
+   "DEN",
+   "IRL",
+   "JAM",
+   "HAI",
+   "RSA",
+   "GHA",
+   "MWI"
+  ],
+  "matchNumbersProvisional": true,
+  "sources": [
+   {
+    "label": "FIFA match schedule PDF, 11 December 2026 (not retrievable from build environment)",
+    "url": "https://digitalhub.fifa.com/asset/5e47cb18-859f-4402-8dcc-5da558f96999/FWWC27_Match_Schedule_11_12_2026.pdf"
+   },
+   {
+    "label": "FIFA/Coca-Cola Women's World Ranking",
+    "url": "https://inside.fifa.com/fifa-rankings/world-ranking/women"
+   },
+   {
+    "label": "FIFA news: Women's World Ranking, December 2026",
+    "url": "https://inside.fifa.com/news/coca-cola-womens-world-ranking-december-2026-england-jamaica"
+   },
+   {
+    "label": "Wikipedia: 2027 FIFA Women's World Cup (venue capacities)",
+    "url": "https://en.wikipedia.org/wiki/2027_FIFA_Women%27s_World_Cup"
+   }
+  ]
+ },
+ "venues": [
+  {
+   "id": "rio",
+   "city": "Rio de Janeiro",
+   "state": "RJ",
+   "stadium": "Estádio do Maracanã",
+   "aka": "Maracanã",
+   "lat": -22.9122,
+   "lng": -43.2302,
+   "capacity": 73139,
+   "capacitySource": "Wikipedia"
+  },
+  {
+   "id": "sao",
+   "city": "São Paulo",
+   "state": "SP",
+   "stadium": "Arena Itaquera",
+   "aka": "Neo Química Arena",
+   "lat": -23.5453,
+   "lng": -46.4742,
+   "capacity": 48905,
+   "capacitySource": "Wikipedia"
+  },
+  {
+   "id": "bsb",
+   "city": "Brasília",
+   "state": "DF",
+   "stadium": "Estádio Nacional",
+   "aka": "Mané Garrincha",
+   "lat": -15.7835,
+   "lng": -47.8992,
+   "capacity": 69910,
+   "capacitySource": "Wikipedia"
+  },
+  {
+   "id": "bho",
+   "city": "Belo Horizonte",
+   "state": "MG",
+   "stadium": "Estádio Mineirão",
+   "aka": "Mineirão",
+   "lat": -19.8658,
+   "lng": -43.9711,
+   "capacity": 66658,
+   "capacitySource": "Wikipedia"
+  },
+  {
+   "id": "for",
+   "city": "Fortaleza",
+   "state": "CE",
+   "stadium": "Arena Castelão",
+   "aka": "Castelão",
+   "lat": -3.8072,
+   "lng": -38.5225,
+   "capacity": 57867,
+   "capacitySource": "Wikipedia"
+  },
+  {
+   "id": "poa",
+   "city": "Porto Alegre",
+   "state": "RS",
+   "stadium": "Estádio Beira-Rio",
+   "aka": "Beira-Rio",
+   "lat": -30.0654,
+   "lng": -51.2358,
+   "capacity": 50848,
+   "capacitySource": "Wikipedia"
+  },
+  {
+   "id": "rec",
+   "city": "Recife",
+   "state": "PE",
+   "stadium": "Arena Pernambuco",
+   "aka": "Arena de Pernambuco (in São Lourenço da Mata)",
+   "lat": -8.0407,
+   "lng": -35.0082,
+   "capacity": 45440,
+   "capacitySource": "Wikipedia"
+  },
+  {
+   "id": "ssa",
+   "city": "Salvador",
+   "state": "BA",
+   "stadium": "Arena Fonte Nova",
+   "aka": "Fonte Nova",
+   "lat": -12.9788,
+   "lng": -38.5043,
+   "capacity": 47915,
+   "capacitySource": "Wikipedia"
+  }
+ ],
+ "teams": [
+  {
+   "id": "BRA",
+   "name": "Brazil",
+   "flag": "br",
+   "rank": 7,
+   "group": "A",
+   "pot": 1,
+   "confederation": "CONMEBOL",
+   "status": "qualified",
+   "host": true
+  },
+  {
+   "id": "NZL",
+   "name": "New Zealand",
+   "flag": "nz",
+   "rank": 33,
+   "group": "A",
+   "pot": 3,
+   "confederation": "OFC",
+   "status": "qualified"
+  },
+  {
+   "id": "PRK",
+   "name": "Korea DPR",
+   "flag": "kp",
+   "rank": 12,
+   "group": "A",
+   "pot": 2,
+   "confederation": "AFC",
+   "status": "qualified"
+  },
+  {
+   "id": "AUT",
+   "name": "Austria",
+   "flag": "at",
+   "rank": 23,
+   "group": "A",
+   "pot": null,
+   "confederation": "UEFA",
+   "status": "playoff"
+  },
+  {
+   "id": "SLV",
+   "name": "El Salvador",
+   "flag": "sv",
+   "rank": 77,
+   "group": "A",
+   "pot": null,
+   "confederation": "Concacaf",
+   "status": "playoff"
+  },
+  {
+   "id": "ENG",
+   "name": "England",
+   "flag": "gb-eng",
+   "rank": 2,
+   "group": "B",
+   "pot": 1,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "MAR",
+   "name": "Morocco",
+   "flag": "ma",
+   "rank": 65,
+   "group": "B",
+   "pot": 4,
+   "confederation": "CAF",
+   "status": "qualified"
+  },
+  {
+   "id": "COL",
+   "name": "Colombia",
+   "flag": "co",
+   "rank": 22,
+   "group": "B",
+   "pot": 3,
+   "confederation": "CONMEBOL",
+   "status": "qualified"
+  },
+  {
+   "id": "DEN",
+   "name": "Denmark",
+   "flag": "dk",
+   "rank": 11,
+   "group": "B",
+   "pot": 2,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "ESP",
+   "name": "Spain",
+   "flag": "es",
+   "rank": 1,
+   "group": "C",
+   "pot": 1,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "AUS",
+   "name": "Australia",
+   "flag": "au",
+   "rank": 15,
+   "group": "C",
+   "pot": 2,
+   "confederation": "AFC",
+   "status": "qualified"
+  },
+  {
+   "id": "MWI",
+   "name": "Malawi",
+   "flag": "mw",
+   "rank": 99,
+   "group": "C",
+   "pot": 4,
+   "confederation": "CAF",
+   "status": "qualified"
+  },
+  {
+   "id": "ARG",
+   "name": "Argentina",
+   "flag": "ar",
+   "rank": 29,
+   "group": "C",
+   "pot": 3,
+   "confederation": "CONMEBOL",
+   "status": "qualified"
+  },
+  {
+   "id": "CAN",
+   "name": "Canada",
+   "flag": "ca",
+   "rank": 8,
+   "group": "D",
+   "pot": 1,
+   "confederation": "Concacaf",
+   "status": "qualified"
+  },
+  {
+   "id": "CHN",
+   "name": "China PR",
+   "flag": "cn",
+   "rank": 19,
+   "group": "D",
+   "pot": 3,
+   "confederation": "AFC",
+   "status": "qualified"
+  },
+  {
+   "id": "ITA",
+   "name": "Italy",
+   "flag": "it",
+   "rank": 14,
+   "group": "D",
+   "pot": 2,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "VEN",
+   "name": "Venezuela",
+   "flag": "ve",
+   "rank": 42,
+   "group": "D",
+   "pot": null,
+   "confederation": "CONMEBOL",
+   "status": "playoff"
+  },
+  {
+   "id": "RSA",
+   "name": "South Africa",
+   "flag": "za",
+   "rank": 49,
+   "group": "D",
+   "pot": null,
+   "confederation": "CAF",
+   "status": "playoff"
+  },
+  {
+   "id": "GER",
+   "name": "Germany",
+   "flag": "de",
+   "rank": 3,
+   "group": "E",
+   "pot": 1,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "HAI",
+   "name": "Haiti",
+   "flag": "ht",
+   "rank": 45,
+   "group": "E",
+   "pot": null,
+   "confederation": "Concacaf",
+   "status": "playoff"
+  },
+  {
+   "id": "GHA",
+   "name": "Ghana",
+   "flag": "gh",
+   "rank": 55,
+   "group": "E",
+   "pot": null,
+   "confederation": "CAF",
+   "status": "playoff"
+  },
+  {
+   "id": "KOR",
+   "name": "Korea Republic",
+   "flag": "kr",
+   "rank": 20,
+   "group": "E",
+   "pot": 3,
+   "confederation": "AFC",
+   "status": "qualified"
+  },
+  {
+   "id": "NOR",
+   "name": "Norway",
+   "flag": "no",
+   "rank": 13,
+   "group": "E",
+   "pot": 2,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "FRA",
+   "name": "France",
+   "flag": "fr",
+   "rank": 6,
+   "group": "F",
+   "pot": 1,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "ISL",
+   "name": "Iceland",
+   "flag": "is",
+   "rank": 16,
+   "group": "F",
+   "pot": 2,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "CMR",
+   "name": "Cameroon",
+   "flag": "cm",
+   "rank": 60,
+   "group": "F",
+   "pot": 4,
+   "confederation": "CAF",
+   "status": "qualified"
+  },
+  {
+   "id": "JAM",
+   "name": "Jamaica",
+   "flag": "jm",
+   "rank": 35,
+   "group": "F",
+   "pot": 3,
+   "confederation": "Concacaf",
+   "status": "qualified"
+  },
+  {
+   "id": "JPN",
+   "name": "Japan",
+   "flag": "jp",
+   "rank": 5,
+   "group": "G",
+   "pot": 1,
+   "confederation": "AFC",
+   "status": "qualified"
+  },
+  {
+   "id": "MEX",
+   "name": "Mexico",
+   "flag": "mx",
+   "rank": 28,
+   "group": "G",
+   "pot": 3,
+   "confederation": "Concacaf",
+   "status": "qualified"
+  },
+  {
+   "id": "NED",
+   "name": "Netherlands",
+   "flag": "nl",
+   "rank": 9,
+   "group": "G",
+   "pot": 2,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "ALG",
+   "name": "Algeria",
+   "flag": "dz",
+   "rank": 73,
+   "group": "G",
+   "pot": 4,
+   "confederation": "CAF",
+   "status": "qualified"
+  },
+  {
+   "id": "USA",
+   "name": "USA",
+   "flag": "us",
+   "rank": 4,
+   "group": "H",
+   "pot": 1,
+   "confederation": "Concacaf",
+   "status": "qualified"
+  },
+  {
+   "id": "PHI",
+   "name": "Philippines",
+   "flag": "ph",
+   "rank": 39,
+   "group": "H",
+   "pot": 4,
+   "confederation": "AFC",
+   "status": "qualified"
+  },
+  {
+   "id": "IRL",
+   "name": "Republic of Ireland",
+   "flag": "ie",
+   "rank": 17,
+   "group": "H",
+   "pot": 3,
+   "confederation": "UEFA",
+   "status": "qualified"
+  },
+  {
+   "id": "SWE",
+   "name": "Sweden",
+   "flag": "se",
+   "rank": 10,
+   "group": "H",
+   "pot": 2,
+   "confederation": "UEFA",
+   "status": "qualified"
+  }
+ ],
+ "placeholders": [
+  {
+   "id": "PO_A",
+   "group": "A",
+   "contenders": [
+    "AUT",
+    "SLV"
+   ],
+   "pot": 4
+  },
+  {
+   "id": "PO_D",
+   "group": "D",
+   "contenders": [
+    "VEN",
+    "RSA"
+   ],
+   "pot": 4
+  },
+  {
+   "id": "PO_E",
+   "group": "E",
+   "contenders": [
+    "HAI",
+    "GHA"
+   ],
+   "pot": 4
+  }
+ ],
+ "matches": [
+  {
+   "no": 1,
+   "stage": "group",
+   "group": "A",
+   "matchday": 1,
+   "kickoff": "2027-06-24T16:00:00-03:00",
+   "venue": "rio",
+   "home": "BRA",
+   "away": "NZL"
+  },
+  {
+   "no": 2,
+   "stage": "group",
+   "group": "B",
+   "matchday": 1,
+   "kickoff": "2027-06-25T13:00:00-03:00",
+   "venue": "bsb",
+   "home": "DEN",
+   "away": "COL"
+  },
+  {
+   "no": 3,
+   "stage": "group",
+   "group": "B",
+   "matchday": 1,
+   "kickoff": "2027-06-25T16:00:00-03:00",
+   "venue": "sao",
+   "home": "ENG",
+   "away": "MAR"
+  },
+  {
+   "no": 4,
+   "stage": "group",
+   "group": "A",
+   "matchday": 1,
+   "kickoff": "2027-06-25T20:00:00-03:00",
+   "venue": "ssa",
+   "home": "PRK",
+   "away": "PO_A"
+  },
+  {
+   "no": 5,
+   "stage": "group",
+   "group": "D",
+   "matchday": 1,
+   "kickoff": "2027-06-26T12:30:00-03:00",
+   "venue": "for",
+   "home": "ITA",
+   "away": "PO_D"
+  },
+  {
+   "no": 6,
+   "stage": "group",
+   "group": "C",
+   "matchday": 1,
+   "kickoff": "2027-06-26T15:00:00-03:00",
+   "venue": "bho",
+   "home": "ESP",
+   "away": "AUS"
+  },
+  {
+   "no": 7,
+   "stage": "group",
+   "group": "C",
+   "matchday": 1,
+   "kickoff": "2027-06-26T18:00:00-03:00",
+   "venue": "poa",
+   "home": "MWI",
+   "away": "ARG"
+  },
+  {
+   "no": 8,
+   "stage": "group",
+   "group": "D",
+   "matchday": 1,
+   "kickoff": "2027-06-26T21:00:00-03:00",
+   "venue": "rio",
+   "home": "CHN",
+   "away": "CAN"
+  },
+  {
+   "no": 9,
+   "stage": "group",
+   "group": "E",
+   "matchday": 1,
+   "kickoff": "2027-06-27T12:30:00-03:00",
+   "venue": "rec",
+   "home": "GER",
+   "away": "PO_E"
+  },
+  {
+   "no": 10,
+   "stage": "group",
+   "group": "F",
+   "matchday": 1,
+   "kickoff": "2027-06-27T15:30:00-03:00",
+   "venue": "ssa",
+   "home": "FRA",
+   "away": "ISL"
+  },
+  {
+   "no": 11,
+   "stage": "group",
+   "group": "F",
+   "matchday": 1,
+   "kickoff": "2027-06-27T18:00:00-03:00",
+   "venue": "sao",
+   "home": "CMR",
+   "away": "JAM"
+  },
+  {
+   "no": 12,
+   "stage": "group",
+   "group": "E",
+   "matchday": 1,
+   "kickoff": "2027-06-27T21:00:00-03:00",
+   "venue": "bsb",
+   "home": "NOR",
+   "away": "KOR"
+  },
+  {
+   "no": 13,
+   "stage": "group",
+   "group": "G",
+   "matchday": 1,
+   "kickoff": "2027-06-28T15:00:00-03:00",
+   "venue": "for",
+   "home": "NED",
+   "away": "ALG"
+  },
+  {
+   "no": 14,
+   "stage": "group",
+   "group": "G",
+   "matchday": 1,
+   "kickoff": "2027-06-28T18:00:00-03:00",
+   "venue": "bho",
+   "home": "MEX",
+   "away": "JPN"
+  },
+  {
+   "no": 15,
+   "stage": "group",
+   "group": "H",
+   "matchday": 1,
+   "kickoff": "2027-06-28T21:00:00-03:00",
+   "venue": "poa",
+   "home": "USA",
+   "away": "PHI"
+  },
+  {
+   "no": 16,
+   "stage": "group",
+   "group": "A",
+   "matchday": 2,
+   "kickoff": "2027-06-29T13:00:00-03:00",
+   "venue": "rec",
+   "home": "NZL",
+   "away": "PO_A"
+  },
+  {
+   "no": 17,
+   "stage": "group",
+   "group": "H",
+   "matchday": 1,
+   "kickoff": "2027-06-29T16:00:00-03:00",
+   "venue": "ssa",
+   "home": "SWE",
+   "away": "IRL"
+  },
+  {
+   "no": 18,
+   "stage": "group",
+   "group": "A",
+   "matchday": 2,
+   "kickoff": "2027-06-29T20:00:00-03:00",
+   "venue": "sao",
+   "home": "BRA",
+   "away": "PRK"
+  },
+  {
+   "no": 19,
+   "stage": "group",
+   "group": "B",
+   "matchday": 2,
+   "kickoff": "2027-06-30T15:00:00-03:00",
+   "venue": "poa",
+   "home": "DEN",
+   "away": "MAR"
+  },
+  {
+   "no": 20,
+   "stage": "group",
+   "group": "B",
+   "matchday": 2,
+   "kickoff": "2027-06-30T18:00:00-03:00",
+   "venue": "bho",
+   "home": "COL",
+   "away": "ENG"
+  },
+  {
+   "no": 21,
+   "stage": "group",
+   "group": "C",
+   "matchday": 2,
+   "kickoff": "2027-06-30T21:00:00-03:00",
+   "venue": "rio",
+   "home": "AUS",
+   "away": "ARG"
+  },
+  {
+   "no": 22,
+   "stage": "group",
+   "group": "C",
+   "matchday": 2,
+   "kickoff": "2027-07-01T14:00:00-03:00",
+   "venue": "bsb",
+   "home": "ESP",
+   "away": "MWI"
+  },
+  {
+   "no": 23,
+   "stage": "group",
+   "group": "D",
+   "matchday": 2,
+   "kickoff": "2027-07-01T17:00:00-03:00",
+   "venue": "sao",
+   "home": "CAN",
+   "away": "ITA"
+  },
+  {
+   "no": 24,
+   "stage": "group",
+   "group": "D",
+   "matchday": 2,
+   "kickoff": "2027-07-01T20:00:00-03:00",
+   "venue": "rec",
+   "home": "CHN",
+   "away": "PO_D"
+  },
+  {
+   "no": 25,
+   "stage": "group",
+   "group": "F",
+   "matchday": 2,
+   "kickoff": "2027-07-02T13:00:00-03:00",
+   "venue": "bho",
+   "home": "ISL",
+   "away": "JAM"
+  },
+  {
+   "no": 26,
+   "stage": "group",
+   "group": "E",
+   "matchday": 2,
+   "kickoff": "2027-07-02T16:00:00-03:00",
+   "venue": "for",
+   "home": "KOR",
+   "away": "GER"
+  },
+  {
+   "no": 27,
+   "stage": "group",
+   "group": "E",
+   "matchday": 2,
+   "kickoff": "2027-07-02T19:00:00-03:00",
+   "venue": "rec",
+   "home": "NOR",
+   "away": "PO_E"
+  },
+  {
+   "no": 28,
+   "stage": "group",
+   "group": "G",
+   "matchday": 2,
+   "kickoff": "2027-07-03T13:00:00-03:00",
+   "venue": "rec",
+   "home": "MEX",
+   "away": "ALG"
+  },
+  {
+   "no": 29,
+   "stage": "group",
+   "group": "F",
+   "matchday": 2,
+   "kickoff": "2027-07-03T16:00:00-03:00",
+   "venue": "poa",
+   "home": "FRA",
+   "away": "CMR"
+  },
+  {
+   "no": 30,
+   "stage": "group",
+   "group": "G",
+   "matchday": 2,
+   "kickoff": "2027-07-03T20:00:00-03:00",
+   "venue": "rio",
+   "home": "JPN",
+   "away": "NED"
+  },
+  {
+   "no": 31,
+   "stage": "group",
+   "group": "H",
+   "matchday": 2,
+   "kickoff": "2027-07-04T13:00:00-03:00",
+   "venue": "for",
+   "home": "SWE",
+   "away": "PHI"
+  },
+  {
+   "no": 32,
+   "stage": "group",
+   "group": "H",
+   "matchday": 2,
+   "kickoff": "2027-07-04T16:00:00-03:00",
+   "venue": "sao",
+   "home": "IRL",
+   "away": "USA"
+  },
+  {
+   "no": 33,
+   "stage": "group",
+   "group": "A",
+   "matchday": 3,
+   "kickoff": "2027-07-04T19:00:00-03:00",
+   "venue": "bsb",
+   "home": "BRA",
+   "away": "PO_A"
+  },
+  {
+   "no": 34,
+   "stage": "group",
+   "group": "A",
+   "matchday": 3,
+   "kickoff": "2027-07-04T19:00:00-03:00",
+   "venue": "ssa",
+   "home": "PRK",
+   "away": "NZL"
+  },
+  {
+   "no": 35,
+   "stage": "group",
+   "group": "B",
+   "matchday": 3,
+   "kickoff": "2027-07-05T16:00:00-03:00",
+   "venue": "rio",
+   "home": "ENG",
+   "away": "DEN"
+  },
+  {
+   "no": 36,
+   "stage": "group",
+   "group": "B",
+   "matchday": 3,
+   "kickoff": "2027-07-05T16:00:00-03:00",
+   "venue": "rec",
+   "home": "COL",
+   "away": "MAR"
+  },
+  {
+   "no": 37,
+   "stage": "group",
+   "group": "C",
+   "matchday": 3,
+   "kickoff": "2027-07-05T19:00:00-03:00",
+   "venue": "bho",
+   "home": "ARG",
+   "away": "ESP"
+  },
+  {
+   "no": 38,
+   "stage": "group",
+   "group": "C",
+   "matchday": 3,
+   "kickoff": "2027-07-05T19:00:00-03:00",
+   "venue": "poa",
+   "home": "AUS",
+   "away": "MWI"
+  },
+  {
+   "no": 39,
+   "stage": "group",
+   "group": "D",
+   "matchday": 3,
+   "kickoff": "2027-07-06T20:00:00-03:00",
+   "venue": "bsb",
+   "home": "ITA",
+   "away": "CHN"
+  },
+  {
+   "no": 40,
+   "stage": "group",
+   "group": "D",
+   "matchday": 3,
+   "kickoff": "2027-07-06T20:00:00-03:00",
+   "venue": "for",
+   "home": "CAN",
+   "away": "PO_D"
+  },
+  {
+   "no": 41,
+   "stage": "group",
+   "group": "E",
+   "matchday": 3,
+   "kickoff": "2027-07-07T14:00:00-03:00",
+   "venue": "bho",
+   "home": "GER",
+   "away": "NOR"
+  },
+  {
+   "no": 42,
+   "stage": "group",
+   "group": "E",
+   "matchday": 3,
+   "kickoff": "2027-07-07T14:00:00-03:00",
+   "venue": "rec",
+   "home": "KOR",
+   "away": "PO_E"
+  },
+  {
+   "no": 43,
+   "stage": "group",
+   "group": "F",
+   "matchday": 3,
+   "kickoff": "2027-07-07T17:00:00-03:00",
+   "venue": "rio",
+   "home": "JAM",
+   "away": "FRA"
+  },
+  {
+   "no": 44,
+   "stage": "group",
+   "group": "F",
+   "matchday": 3,
+   "kickoff": "2027-07-07T17:00:00-03:00",
+   "venue": "ssa",
+   "home": "ISL",
+   "away": "CMR"
+  },
+  {
+   "no": 45,
+   "stage": "group",
+   "group": "G",
+   "matchday": 3,
+   "kickoff": "2027-07-08T16:00:00-03:00",
+   "venue": "for",
+   "home": "NED",
+   "away": "MEX"
+  },
+  {
+   "no": 46,
+   "stage": "group",
+   "group": "G",
+   "matchday": 3,
+   "kickoff": "2027-07-08T16:00:00-03:00",
+   "venue": "sao",
+   "home": "JPN",
+   "away": "ALG"
+  },
+  {
+   "no": 47,
+   "stage": "group",
+   "group": "H",
+   "matchday": 3,
+   "kickoff": "2027-07-08T21:00:00-03:00",
+   "venue": "bsb",
+   "home": "USA",
+   "away": "SWE"
+  },
+  {
+   "no": 48,
+   "stage": "group",
+   "group": "H",
+   "matchday": 3,
+   "kickoff": "2027-07-08T21:00:00-03:00",
+   "venue": "poa",
+   "home": "IRL",
+   "away": "PHI"
+  },
+  {
+   "no": 49,
+   "stage": "r16",
+   "kickoff": "2027-07-10T16:00:00-03:00",
+   "venue": "rec",
+   "homeLabel": "Winner Group C",
+   "awayLabel": "Runner-up Group D",
+   "groupsReferenced": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "no": 50,
+   "stage": "r16",
+   "kickoff": "2027-07-10T20:00:00-03:00",
+   "venue": "for",
+   "homeLabel": "Winner Group A",
+   "awayLabel": "Runner-up Group B",
+   "groupsReferenced": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "no": 51,
+   "stage": "r16",
+   "kickoff": "2027-07-11T13:00:00-03:00",
+   "venue": "bho",
+   "homeLabel": "Winner Group B",
+   "awayLabel": "Runner-up Group A",
+   "groupsReferenced": [
+    "B",
+    "A"
+   ]
+  },
+  {
+   "no": 52,
+   "stage": "r16",
+   "kickoff": "2027-07-11T17:00:00-03:00",
+   "venue": "sao",
+   "homeLabel": "Winner Group D",
+   "awayLabel": "Runner-up Group C",
+   "groupsReferenced": [
+    "D",
+    "C"
+   ]
+  },
+  {
+   "no": 53,
+   "stage": "r16",
+   "kickoff": "2027-07-12T16:00:00-03:00",
+   "venue": "poa",
+   "homeLabel": "Winner Group E",
+   "awayLabel": "Runner-up Group F",
+   "groupsReferenced": [
+    "E",
+    "F"
+   ]
+  },
+  {
+   "no": 54,
+   "stage": "r16",
+   "kickoff": "2027-07-12T20:00:00-03:00",
+   "venue": "ssa",
+   "homeLabel": "Winner Group G",
+   "awayLabel": "Runner-up Group H",
+   "groupsReferenced": [
+    "G",
+    "H"
+   ]
+  },
+  {
+   "no": 55,
+   "stage": "r16",
+   "kickoff": "2027-07-13T14:00:00-03:00",
+   "venue": "for",
+   "homeLabel": "Winner Group F",
+   "awayLabel": "Runner-up Group E",
+   "groupsReferenced": [
+    "F",
+    "E"
+   ]
+  },
+  {
+   "no": 56,
+   "stage": "r16",
+   "kickoff": "2027-07-13T18:00:00-03:00",
+   "venue": "bsb",
+   "homeLabel": "Winner Group H",
+   "awayLabel": "Runner-up Group G",
+   "groupsReferenced": [
+    "H",
+    "G"
+   ]
+  },
+  {
+   "no": 57,
+   "stage": "qf",
+   "kickoff": "2027-07-16T16:00:00-03:00",
+   "venue": "rio",
+   "homeLabel": "Round-of-16 winner (pairing TBC)",
+   "awayLabel": "Round-of-16 winner (pairing TBC)"
+  },
+  {
+   "no": 58,
+   "stage": "qf",
+   "kickoff": "2027-07-16T20:00:00-03:00",
+   "venue": "bho",
+   "homeLabel": "Round-of-16 winner (pairing TBC)",
+   "awayLabel": "Round-of-16 winner (pairing TBC)"
+  },
+  {
+   "no": 59,
+   "stage": "qf",
+   "kickoff": "2027-07-17T13:00:00-03:00",
+   "venue": "sao",
+   "homeLabel": "Round-of-16 winner (pairing TBC)",
+   "awayLabel": "Round-of-16 winner (pairing TBC)"
+  },
+  {
+   "no": 60,
+   "stage": "qf",
+   "kickoff": "2027-07-17T17:00:00-03:00",
+   "venue": "for",
+   "homeLabel": "Round-of-16 winner (pairing TBC)",
+   "awayLabel": "Round-of-16 winner (pairing TBC)"
+  },
+  {
+   "no": 61,
+   "stage": "sf",
+   "kickoff": "2027-07-20T16:00:00-03:00",
+   "venue": "sao",
+   "homeLabel": "Quarter-final winner (pairing TBC)",
+   "awayLabel": "Quarter-final winner (pairing TBC)"
+  },
+  {
+   "no": 62,
+   "stage": "sf",
+   "kickoff": "2027-07-21T16:00:00-03:00",
+   "venue": "rio",
+   "homeLabel": "Quarter-final winner (pairing TBC)",
+   "awayLabel": "Quarter-final winner (pairing TBC)"
+  },
+  {
+   "no": 63,
+   "stage": "bronze",
+   "kickoff": "2027-07-24T16:00:00-03:00",
+   "venue": "sao",
+   "homeLabel": "Loser Match 61",
+   "awayLabel": "Loser Match 62"
+  },
+  {
+   "no": 64,
+   "stage": "final",
+   "kickoff": "2027-07-25T16:00:00-03:00",
+   "venue": "rio",
+   "homeLabel": "Winner Match 61",
+   "awayLabel": "Winner Match 62"
+  }
+ ]
+}
