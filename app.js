@@ -97,8 +97,10 @@
     }
     return { ok, iq };
   }
+  // Knockouts show when the toggle is on, or when a host-city filter is active (so a city lists its full schedule).
+  const koOn = () => state.ko || state.venues.size > 0;
   function passes(m, skip) {
-    if (m.stage !== "group" && !state.ko) return false;
+    if (m.stage !== "group" && !koOn()) return false;
     if (skip !== "venue" && state.venues.size && !state.venues.has(m.venue)) return false;
     if (skip !== "date" && state.dates.size && !state.dates.has(bDate(m))) return false;
     if (state.teams.size && !matchTeamHit(m).ok) return false;
@@ -168,21 +170,23 @@
   function venueCardHtml(vid, hlNo, headingId) {
     const v = venues[vid];
     const total = D.matches.filter((m) => m.venue === vid).length;
-    const list = visible().filter((m) => m.venue === vid);
+    const all = D.matches.filter((m) => m.venue === vid);
+    const inF = new Set(visible().filter((m) => m.venue === vid).map((m) => m.no));
+    const filtered = state.groups.size + state.venues.size + state.teams.size + state.dates.size > 0 || !state.ko;
+    const nGroup = all.filter((m) => m.stage === "group").length;
     const approx = v.capacitySource !== "FIFA";
     const cap = v.capacity ? `${approx ? "<small>approx.</small> " : ""}${v.capacity.toLocaleString("en-GB")}${approx ? ` <small>(${esc(v.capacitySource)})</small>` : ""}` : "<small>not available</small>";
     const air = (v.airports || []).map((a) =>
       `<li><span class="iata">${esc(a.iata)}</span><span>${esc(a.name)}</span><span class="km">${a.distanceKm.toLocaleString("en-GB", { maximumFractionDigits: 0 })} km</span></li>`).join("");
-    const items = list.length
-      ? list.map((m) => `<li class="vc-match${m.no === hlNo ? " hl" : ""}" data-no="${m.no}">${vcMatch(m)}</li>`).join("")
-      : `<li class="empty">No matches here under the current filters.</li>`;
+    const items = all.map((m) => `<li class="vc-match${m.no === hlNo ? " hl" : ""}${inF.has(m.no) ? "" : " out"}" data-no="${m.no}">${vcMatch(m)}</li>`).join("");
+    const outNote = filtered && inF.size < all.length ? `<p class="vc-air-note">${inF.size} of ${all.length} match your current filters; the others are greyed out.</p>` : "";
     return `<div class="vc">
       <h2 id="${headingId}">${esc(v.stadium)}</h2>
       <p class="aka">Also known as ${esc(v.aka)}</p>
       <p class="loc">${esc(v.city)}, ${esc(v.state)}</p>
-      <dl class="vc-stats"><div class="vc-stat"><dt>Capacity</dt><dd>${cap}</dd></div><div class="vc-stat"><dt>Matches hosted</dt><dd>${total} <small>in the tournament</small></dd></div></dl>
+      <dl class="vc-stats"><div class="vc-stat"><dt>Capacity</dt><dd>${cap}</dd></div><div class="vc-stat"><dt>Matches hosted</dt><dd>${total} <small>${nGroup} group, ${total - nGroup} knockout</small></dd></div></dl>
       ${air ? `<h3>Getting there: nearest airports</h3><ul class="vc-air">${air}</ul><p class="vc-air-note">Straight-line distance to the stadium; by road it is further.</p>` : ""}
-      <h3>${list.length} match${list.length === 1 ? "" : "es"} under current filters</h3>
+      <h3>Full schedule at this venue</h3>${outNote}
       <ul class="vc-matches">${items}</ul></div>`;
   }
   function vcMatch(m) {
@@ -347,7 +351,7 @@
       : `<p class="empty" style="padding:8px 12px;margin:0">No team matches “${esc(q)}”.</p>`;
   }
   function renderDates() {
-    const end = state.ko ? "2027-07-25" : "2027-07-08";
+    const end = koOn() ? "2027-07-25" : "2027-07-08";
     const days = [];
     for (let d = new Date("2027-06-24T12:00:00Z"); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1)) days.push(d.toISOString().slice(0, 10));
     const counts = {};
@@ -413,7 +417,7 @@
   /* ---------- main render ---------- */
   function render() {
     const list = visible();
-    const total = D.matches.filter((m) => state.ko || m.stage === "group").length;
+    const total = D.matches.filter((m) => koOn() || m.stage === "group").length;
     $("#count").textContent = `${list.length} of ${total} matches`;
     const nActive = state.groups.size + state.venues.size + state.teams.size + state.dates.size;
     $("#active-count").textContent = nActive ? String(nActive) : "";
@@ -424,8 +428,9 @@
     renderDates();
 
     const note = $("#ko-note");
-    if (state.ko && state.teams.size) { note.textContent = "Knockout matches are hidden while a team filter is active."; note.hidden = false; }
-    else if (state.ko && state.groups.size) { note.textContent = "With a group filter, only round-of-16 ties involving that group are shown; later rounds appear when no group or team filter is active."; note.hidden = false; }
+    if (koOn() && state.teams.size) { note.textContent = "Knockout matches are hidden while a team filter is active."; note.hidden = false; }
+    else if (koOn() && state.groups.size) { note.textContent = "With a group filter, only round-of-16 ties involving that group are shown; later rounds appear when no group or team filter is active."; note.hidden = false; }
+    else if (!state.ko && state.venues.size) { note.textContent = "A host-city filter includes that city's knockout matches (round of 16 to final)."; note.hidden = false; }
     else note.hidden = true;
 
     let html = "", cur = "";

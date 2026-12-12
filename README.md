@@ -53,3 +53,4 @@ Run locally: `python3 -m http.server` in this folder, then open http://localhost
 - **Venue markers** now scale slightly with the number of matching matches, and the open venue is outlined in gold.
 - **São Paulo's map label sits to the left** of its marker so it does not collide with Rio de Janeiro's at low zoom (presentation setting in `app.js`, not data).
 - On mobile the map is now at least 360 px tall (about 45-50% of a phone screen) so all eight venues fit at the minimum zoom of 4.
+- **Full schedule per city**: a venue card always lists every match at that venue, group stage and knockouts (round of 16 to final), whatever the knockout switch says; matches outside the current filters are greyed out rather than hidden. A host-city filter also brings in that city's knockout matches (and extends the date strip to 25 July), even with the knockout switch off. Team and group filter rules for knockouts are unchanged.

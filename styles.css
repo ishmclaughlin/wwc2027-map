@@ -160,6 +160,8 @@ legend { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-
 .team { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .team .fi { border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); flex: none; }
 .match.hl { outline: 3px solid var(--focus); outline-offset: 1px; }
+.vc-match.out { opacity: .5; }
+.vc-match.out .vm-teams { font-weight: 500; }
 .vc-match.hl { background: #eaf1fd; box-shadow: inset 3px 0 0 var(--focus); }
 .empty { color: var(--muted); padding: 14px 0; }
 
