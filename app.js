@@ -116,9 +116,10 @@
   /* ---------- map ---------- */
   function buildMap() {
     map = L.map("map", { minZoom: 4, maxZoom: 14, zoomSnap: 0.25, maxBounds: [[-36, -77], [8, -28]], maxBoundsViscosity: 0.9 });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19, subdomains: "abcd",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    // OpenStreetMap standard tiles (no key needed); softened with a CSS filter on .leaflet-tile-pane.
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     fitVenues();
     D.venues.forEach((v) => {
@@ -483,6 +484,6 @@
       <p>Schedule and draw: FIFA, 11 December 2026. Rankings: FIFA/Coca-Cola Women's World Ranking, 7 December 2026. Three teams to be decided by play-offs, 23 February to 6 March 2027.</p>
       ${warn.length ? `<p class="warn">Not yet verified: ${warn.join("; ")}. See VERIFICATION.md in the repository.</p>` : ""}
       <p>Sources: ${src}</p>
-      <p>Data as of ${esc(m.dataAsOf)}. Capacities marked “approx.” come from Wikipedia. Airport distances are straight-line. Map data © OpenStreetMap contributors, tiles © CARTO.</p>`;
+      <p>Data as of ${esc(m.dataAsOf)}. Capacities marked “approx.” come from Wikipedia. Airport distances are straight-line. Map data and tiles © OpenStreetMap contributors.</p>`;
   }
 })();

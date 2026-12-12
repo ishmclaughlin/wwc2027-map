@@ -195,6 +195,7 @@ legend { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-
 .stop { background: none; border: 0; }
 .stop span { display: flex; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: .74rem; font-weight: 800; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(15,27,45,.35); }
 .leaflet-container { font-family: inherit; }
+.leaflet-tile-pane { filter: saturate(.45) brightness(1.05) contrast(.9); } /* softer basemap */
 .leaflet-container:focus-visible, .leaflet-marker-icon:focus-visible { outline: 3px solid var(--focus); }
 .leaflet-control-zoom a { color: var(--ink) !important; }
 .leaflet-bar { border: 0 !important; box-shadow: var(--shadow-md) !important; border-radius: 10px !important; overflow: hidden; }

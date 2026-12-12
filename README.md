@@ -8,7 +8,7 @@ An interactive map of Brazil showing every group-stage match of the FIFA Women's
 
 | File | Purpose |
 |---|---|
-| `index.html`, `styles.css`, `app.js` | The site. Plain static files, no build step. Leaflet 1.9.4 and flag-icons 7.2.3 load from jsDelivr; basemap tiles from CARTO (Voyager style, OpenStreetMap data). |
+| `index.html`, `styles.css`, `app.js` | The site. Plain static files, no build step. Leaflet 1.9.4 and flag-icons 7.2.3 load from jsDelivr; basemap tiles from OpenStreetMap (standard style, softened with a CSS filter). |
 | `data/tournament.json` | All venues, teams, play-off placeholders and 64 matches. `app.js` has no hard-coded match or team data. |
 | `scripts/validate.mjs` | Data checks (Node, no dependencies): `node scripts/validate.mjs` |
 | `VERIFICATION.md` | What was checked against FIFA, what was not. |
@@ -46,7 +46,7 @@ Run locally: `python3 -m http.server` in this folder, then open http://localhost
 
 ### v2 (12 December 2026)
 
-- **Basemap changed from OpenStreetMap standard tiles to CARTO Voyager** for a softer, more readable map (still OpenStreetMap data; attribution to both). CARTO's free basemaps are intended for non-commercial use, which fits this fan site. To switch back, change the tile URL in `buildMap()` in `app.js`.
+- **Basemap**: OpenStreetMap standard tiles, softened with a CSS filter on the tile layer (`.leaflet-tile-pane` in `styles.css`: lower saturation and contrast). An earlier v2 build used CARTO Voyager tiles, but CARTO now requires an API key and showed "API KEY REQUIRED" watermarks, so it was dropped. No tile provider needing a key is used.
 - **Onboarding is one optional step** ("Which team do you follow?"). Picking a team sets the team filter, fits the map to that team's three venues and shows the route. "Just exploring" or closing the dialog skips it. The choice is stored in `localStorage` only (key `wwc27map.team`); nothing is sent anywhere.
 - **Next-match card**: the first upcoming match in the current selection (or the picked team's next match), counted down from the viewer's clock. It disappears once all matches are in the past.
 - **City guide**: airports with scheduled passenger service only (Belo Horizonte's Pampulha has none, so only Confins is listed; Campinas–Viracopos is left out for São Paulo as it is ~90 km away). Coordinates and IATA codes come from OurAirports open data. Distances are **straight-line** from the airport reference point to the stadium pin, rounded to the nearest km; road distance is longer. `scripts/validate.mjs` recomputes each distance and checks it.
