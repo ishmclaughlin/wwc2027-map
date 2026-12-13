@@ -27,10 +27,10 @@ Run locally: `python3 -m http.server` in this folder, then open http://localhost
 
 ## Decisions
 
-- **Schedule not verified against FIFA's PDF.** The PDF could not be downloaded from the build environment (network proxy refused the host; the fetch tool was blocked by robots.txt). The seed data was used unchanged and `meta.scheduleVerified` is `false`; the footer says so. Details in VERIFICATION.md.
-- **Salvador has 6 matches in the seed**, below FIFA's stated minimum of 7. Kept as seeded (no authoritative source to decide which Fortaleza round-of-16 match moves); the validator reports it as a warning, not a failure, while the schedule is unverified.
-- **Match numbers are provisional**: 1–64 in kick-off order (ties in seed order). FIFA's official numbers may differ.
-- **Quarter-final and semi-final pairings** are shown as "pairing TBC" because they come only from the PDF. Bronze final and final reference "Match 61"/"Match 62" (the provisional semi-final numbers).
+- **(Superseded 13 Dec 2026: schedule now verified against FIFA's PDF; see VERIFICATION.md.)** **Schedule not verified against FIFA's PDF.** The PDF could not be downloaded from the build environment (network proxy refused the host; the fetch tool was blocked by robots.txt). The seed data was used unchanged and `meta.scheduleVerified` is `false`; the footer says so. Details in VERIFICATION.md.
+- **(Superseded: FIFA puts match 26 in Salvador, which now has 7.)** **Salvador had 6 matches in the seed**, below FIFA's stated minimum of 7. Kept as seeded (no authoritative source to decide which Fortaleza round-of-16 match moves); the validator reports it as a warning, not a failure, while the schedule is unverified.
+- **(Superseded: FIFA numbers now used.)** **Match numbers were provisional**: 1–64 in kick-off order (ties in seed order). FIFA's official numbers may differ.
+- **(Superseded: FIFA pairings now used.)** **Quarter-final and semi-final pairings** were shown as "pairing TBC" because they come only from the PDF. Bronze final and final reference "Match 61"/"Match 62" (the provisional semi-final numbers).
 - **Rankings**: only 13 of 35 ranks could be confirmed (FIFA's December 2026 ranking release); all matched the seed. `meta.rankingVerified` is `false`, and the confirmed team ids are listed in `meta.rankingVerifiedTeams`.
 - **Capacities** from Wikipedia, labelled "approx." (FIFA's host-cities page returned no data).
 - **Matchday** is derived as each slot's 1st/2nd/3rd group game.
@@ -58,3 +58,10 @@ Run locally: `python3 -m http.server` in this folder, then open http://localhost
 - **Team vs city filters replace each other** (changed after feedback): picking a host city clears any team filter, and picking a team clears any city filter, because a team plus an unrelated city shows nothing. Group and date filters still combine with AND. Active filters show as removable pills under the match count.
 - **"Clear all · show all matches"** clears every filter and also forgets the team remembered from onboarding, so the next visit opens on the whole tournament. The header button picks a team again.
 - **Venue cards** have a "Show only <city> in the match list" button that switches the list to that city's full schedule (knockouts included).
+
+### v3 (13 December 2026)
+
+- **Schedule verified against FIFA's PDF (v6, 11 Dec 2026)**; corrections listed in VERIFICATION.md. The PDF stays out of git (`source/*.pdf` in `.gitignore`).
+- **Colours inspired by FIFA's printed schedule** (purple, orange and teal), at the project owner's request. No FIFA emblem, logo, mascot, trophy imagery or typeface is used, and the "unofficial" labels stay. Group colours remain the colour-blind-safe Okabe-Ito palette rather than the PDF's pastel group colours, and every group tag still shows its letter.
+- **"Schedule grid" view**: a full-screen table of host cities by date, like the printed schedule, with group-coloured group matches and navy knockout matches. Selecting a match closes the grid and shows it on the map. Matches outside the current filters are faded.
+- Bronze final and final show "Loser/Winner Match 61 v 62": the PDF names no teams for them, but the bracket implies it.

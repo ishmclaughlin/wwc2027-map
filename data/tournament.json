@@ -2,7 +2,7 @@
  "meta": {
   "dataAsOf": "2026-12-12",
   "rankingDate": "2026-12-07",
-  "scheduleVerified": false,
+  "scheduleVerified": true,
   "rankingVerified": false,
   "rankingVerifiedTeams": [
    "ESP",
@@ -19,10 +19,9 @@
    "GHA",
    "MWI"
   ],
-  "matchNumbersProvisional": true,
   "sources": [
    {
-    "label": "FIFA match schedule PDF, 11 December 2026 (not retrievable from build environment)",
+    "label": "FIFA match schedule PDF (v6), 11 December 2026",
     "url": "https://digitalhub.fifa.com/asset/5e47cb18-859f-4402-8dcc-5da558f96999/FWWC27_Match_Schedule_11_12_2026.pdf"
    },
    {
@@ -183,8 +182,8 @@
    "id": "rec",
    "city": "Recife",
    "state": "PE",
-   "stadium": "Arena Pernambuco",
-   "aka": "Arena de Pernambuco (in São Lourenço da Mata)",
+   "stadium": "Arena de Pernambuco",
+   "aka": "Arena Pernambuco (in São Lourenço da Mata)",
    "lat": -8.0407,
    "lng": -35.0082,
    "capacity": 45440,
@@ -244,7 +243,7 @@
   },
   {
    "id": "PRK",
-   "name": "Korea DPR",
+   "name": "DPR Korea",
    "flag": "kp",
    "rank": 12,
    "group": "A",
@@ -616,15 +615,25 @@
   {
    "no": 2,
    "stage": "group",
+   "group": "A",
+   "matchday": 1,
+   "kickoff": "2027-06-25T20:00:00-03:00",
+   "venue": "ssa",
+   "home": "PRK",
+   "away": "PO_A"
+  },
+  {
+   "no": 3,
+   "stage": "group",
    "group": "B",
    "matchday": 1,
    "kickoff": "2027-06-25T13:00:00-03:00",
    "venue": "bsb",
-   "home": "DEN",
-   "away": "COL"
+   "home": "COL",
+   "away": "DEN"
   },
   {
-   "no": 3,
+   "no": 4,
    "stage": "group",
    "group": "B",
    "matchday": 1,
@@ -634,27 +643,7 @@
    "away": "MAR"
   },
   {
-   "no": 4,
-   "stage": "group",
-   "group": "A",
-   "matchday": 1,
-   "kickoff": "2027-06-25T20:00:00-03:00",
-   "venue": "ssa",
-   "home": "PRK",
-   "away": "PO_A"
-  },
-  {
    "no": 5,
-   "stage": "group",
-   "group": "D",
-   "matchday": 1,
-   "kickoff": "2027-06-26T12:30:00-03:00",
-   "venue": "for",
-   "home": "ITA",
-   "away": "PO_D"
-  },
-  {
-   "no": 6,
    "stage": "group",
    "group": "C",
    "matchday": 1,
@@ -664,7 +653,7 @@
    "away": "AUS"
   },
   {
-   "no": 7,
+   "no": 6,
    "stage": "group",
    "group": "C",
    "matchday": 1,
@@ -674,14 +663,24 @@
    "away": "ARG"
   },
   {
+   "no": 7,
+   "stage": "group",
+   "group": "D",
+   "matchday": 1,
+   "kickoff": "2027-06-26T12:30:00-03:00",
+   "venue": "for",
+   "home": "ITA",
+   "away": "PO_D"
+  },
+  {
    "no": 8,
    "stage": "group",
    "group": "D",
    "matchday": 1,
    "kickoff": "2027-06-26T21:00:00-03:00",
    "venue": "rio",
-   "home": "CHN",
-   "away": "CAN"
+   "home": "CAN",
+   "away": "CHN"
   },
   {
    "no": 9,
@@ -696,6 +695,16 @@
   {
    "no": 10,
    "stage": "group",
+   "group": "E",
+   "matchday": 1,
+   "kickoff": "2027-06-27T21:00:00-03:00",
+   "venue": "bsb",
+   "home": "KOR",
+   "away": "NOR"
+  },
+  {
+   "no": 11,
+   "stage": "group",
    "group": "F",
    "matchday": 1,
    "kickoff": "2027-06-27T15:30:00-03:00",
@@ -704,7 +713,7 @@
    "away": "ISL"
   },
   {
-   "no": 11,
+   "no": 12,
    "stage": "group",
    "group": "F",
    "matchday": 1,
@@ -712,16 +721,6 @@
    "venue": "sao",
    "home": "CMR",
    "away": "JAM"
-  },
-  {
-   "no": 12,
-   "stage": "group",
-   "group": "E",
-   "matchday": 1,
-   "kickoff": "2027-06-27T21:00:00-03:00",
-   "venue": "bsb",
-   "home": "NOR",
-   "away": "KOR"
   },
   {
    "no": 13,
@@ -740,8 +739,8 @@
    "matchday": 1,
    "kickoff": "2027-06-28T18:00:00-03:00",
    "venue": "bho",
-   "home": "MEX",
-   "away": "JPN"
+   "home": "JPN",
+   "away": "MEX"
   },
   {
    "no": 15,
@@ -756,22 +755,22 @@
   {
    "no": 16,
    "stage": "group",
-   "group": "A",
-   "matchday": 2,
-   "kickoff": "2027-06-29T13:00:00-03:00",
-   "venue": "rec",
-   "home": "NZL",
-   "away": "PO_A"
-  },
-  {
-   "no": 17,
-   "stage": "group",
    "group": "H",
    "matchday": 1,
    "kickoff": "2027-06-29T16:00:00-03:00",
    "venue": "ssa",
-   "home": "SWE",
-   "away": "IRL"
+   "home": "IRL",
+   "away": "SWE"
+  },
+  {
+   "no": 17,
+   "stage": "group",
+   "group": "A",
+   "matchday": 2,
+   "kickoff": "2027-06-29T13:00:00-03:00",
+   "venue": "rec",
+   "home": "PO_A",
+   "away": "NZL"
   },
   {
    "no": 18,
@@ -788,20 +787,20 @@
    "stage": "group",
    "group": "B",
    "matchday": 2,
-   "kickoff": "2027-06-30T15:00:00-03:00",
-   "venue": "poa",
-   "home": "DEN",
-   "away": "MAR"
+   "kickoff": "2027-06-30T18:00:00-03:00",
+   "venue": "bho",
+   "home": "ENG",
+   "away": "COL"
   },
   {
    "no": 20,
    "stage": "group",
    "group": "B",
    "matchday": 2,
-   "kickoff": "2027-06-30T18:00:00-03:00",
-   "venue": "bho",
-   "home": "COL",
-   "away": "ENG"
+   "kickoff": "2027-06-30T15:00:00-03:00",
+   "venue": "poa",
+   "home": "DEN",
+   "away": "MAR"
   },
   {
    "no": 21,
@@ -810,8 +809,8 @@
    "matchday": 2,
    "kickoff": "2027-06-30T21:00:00-03:00",
    "venue": "rio",
-   "home": "AUS",
-   "away": "ARG"
+   "home": "ARG",
+   "away": "AUS"
   },
   {
    "no": 22,
@@ -828,63 +827,53 @@
    "stage": "group",
    "group": "D",
    "matchday": 2,
-   "kickoff": "2027-07-01T17:00:00-03:00",
-   "venue": "sao",
-   "home": "CAN",
-   "away": "ITA"
+   "kickoff": "2027-07-01T20:00:00-03:00",
+   "venue": "rec",
+   "home": "PO_D",
+   "away": "CHN"
   },
   {
    "no": 24,
    "stage": "group",
    "group": "D",
    "matchday": 2,
-   "kickoff": "2027-07-01T20:00:00-03:00",
-   "venue": "rec",
-   "home": "CHN",
-   "away": "PO_D"
+   "kickoff": "2027-07-01T17:00:00-03:00",
+   "venue": "sao",
+   "home": "CAN",
+   "away": "ITA"
   },
   {
    "no": 25,
    "stage": "group",
-   "group": "F",
+   "group": "E",
    "matchday": 2,
-   "kickoff": "2027-07-02T13:00:00-03:00",
-   "venue": "bho",
-   "home": "ISL",
-   "away": "JAM"
+   "kickoff": "2027-07-02T16:00:00-03:00",
+   "venue": "for",
+   "home": "GER",
+   "away": "KOR"
   },
   {
    "no": 26,
    "stage": "group",
    "group": "E",
    "matchday": 2,
-   "kickoff": "2027-07-02T16:00:00-03:00",
-   "venue": "for",
-   "home": "KOR",
-   "away": "GER"
-  },
-  {
-   "no": 27,
-   "stage": "group",
-   "group": "E",
-   "matchday": 2,
    "kickoff": "2027-07-02T19:00:00-03:00",
-   "venue": "rec",
+   "venue": "ssa",
    "home": "NOR",
    "away": "PO_E"
   },
   {
-   "no": 28,
+   "no": 27,
    "stage": "group",
-   "group": "G",
+   "group": "F",
    "matchday": 2,
-   "kickoff": "2027-07-03T13:00:00-03:00",
-   "venue": "rec",
-   "home": "MEX",
-   "away": "ALG"
+   "kickoff": "2027-07-02T13:00:00-03:00",
+   "venue": "bho",
+   "home": "JAM",
+   "away": "ISL"
   },
   {
-   "no": 29,
+   "no": 28,
    "stage": "group",
    "group": "F",
    "matchday": 2,
@@ -892,6 +881,16 @@
    "venue": "poa",
    "home": "FRA",
    "away": "CMR"
+  },
+  {
+   "no": 29,
+   "stage": "group",
+   "group": "G",
+   "matchday": 2,
+   "kickoff": "2027-07-03T13:00:00-03:00",
+   "venue": "rec",
+   "home": "ALG",
+   "away": "MEX"
   },
   {
    "no": 30,
@@ -920,8 +919,8 @@
    "matchday": 2,
    "kickoff": "2027-07-04T16:00:00-03:00",
    "venue": "sao",
-   "home": "IRL",
-   "away": "USA"
+   "home": "USA",
+   "away": "IRL"
   },
   {
    "no": 33,
@@ -929,9 +928,9 @@
    "group": "A",
    "matchday": 3,
    "kickoff": "2027-07-04T19:00:00-03:00",
-   "venue": "bsb",
-   "home": "BRA",
-   "away": "PO_A"
+   "venue": "ssa",
+   "home": "NZL",
+   "away": "PRK"
   },
   {
    "no": 34,
@@ -939,9 +938,9 @@
    "group": "A",
    "matchday": 3,
    "kickoff": "2027-07-04T19:00:00-03:00",
-   "venue": "ssa",
-   "home": "PRK",
-   "away": "NZL"
+   "venue": "bsb",
+   "home": "PO_A",
+   "away": "BRA"
   },
   {
    "no": 35,
@@ -949,9 +948,9 @@
    "group": "B",
    "matchday": 3,
    "kickoff": "2027-07-05T16:00:00-03:00",
-   "venue": "rio",
-   "home": "ENG",
-   "away": "DEN"
+   "venue": "rec",
+   "home": "MAR",
+   "away": "COL"
   },
   {
    "no": 36,
@@ -959,9 +958,9 @@
    "group": "B",
    "matchday": 3,
    "kickoff": "2027-07-05T16:00:00-03:00",
-   "venue": "rec",
-   "home": "COL",
-   "away": "MAR"
+   "venue": "rio",
+   "home": "DEN",
+   "away": "ENG"
   },
   {
    "no": 37,
@@ -989,9 +988,9 @@
    "group": "D",
    "matchday": 3,
    "kickoff": "2027-07-06T20:00:00-03:00",
-   "venue": "bsb",
-   "home": "ITA",
-   "away": "CHN"
+   "venue": "for",
+   "home": "PO_D",
+   "away": "CAN"
   },
   {
    "no": 40,
@@ -999,9 +998,9 @@
    "group": "D",
    "matchday": 3,
    "kickoff": "2027-07-06T20:00:00-03:00",
-   "venue": "for",
-   "home": "CAN",
-   "away": "PO_D"
+   "venue": "bsb",
+   "home": "CHN",
+   "away": "ITA"
   },
   {
    "no": 41,
@@ -1009,9 +1008,9 @@
    "group": "E",
    "matchday": 3,
    "kickoff": "2027-07-07T14:00:00-03:00",
-   "venue": "bho",
-   "home": "GER",
-   "away": "NOR"
+   "venue": "rec",
+   "home": "PO_E",
+   "away": "KOR"
   },
   {
    "no": 42,
@@ -1019,22 +1018,12 @@
    "group": "E",
    "matchday": 3,
    "kickoff": "2027-07-07T14:00:00-03:00",
-   "venue": "rec",
-   "home": "KOR",
-   "away": "PO_E"
+   "venue": "bho",
+   "home": "NOR",
+   "away": "GER"
   },
   {
    "no": 43,
-   "stage": "group",
-   "group": "F",
-   "matchday": 3,
-   "kickoff": "2027-07-07T17:00:00-03:00",
-   "venue": "rio",
-   "home": "JAM",
-   "away": "FRA"
-  },
-  {
-   "no": 44,
    "stage": "group",
    "group": "F",
    "matchday": 3,
@@ -1044,14 +1033,24 @@
    "away": "CMR"
   },
   {
+   "no": 44,
+   "stage": "group",
+   "group": "F",
+   "matchday": 3,
+   "kickoff": "2027-07-07T17:00:00-03:00",
+   "venue": "rio",
+   "home": "JAM",
+   "away": "FRA"
+  },
+  {
    "no": 45,
    "stage": "group",
    "group": "G",
    "matchday": 3,
    "kickoff": "2027-07-08T16:00:00-03:00",
    "venue": "for",
-   "home": "NED",
-   "away": "MEX"
+   "home": "MEX",
+   "away": "NED"
   },
   {
    "no": 46,
@@ -1060,8 +1059,8 @@
    "matchday": 3,
    "kickoff": "2027-07-08T16:00:00-03:00",
    "venue": "sao",
-   "home": "JPN",
-   "away": "ALG"
+   "home": "ALG",
+   "away": "JPN"
   },
   {
    "no": 47,
@@ -1070,8 +1069,8 @@
    "matchday": 3,
    "kickoff": "2027-07-08T21:00:00-03:00",
    "venue": "bsb",
-   "home": "USA",
-   "away": "SWE"
+   "home": "SWE",
+   "away": "USA"
   },
   {
    "no": 48,
@@ -1080,23 +1079,11 @@
    "matchday": 3,
    "kickoff": "2027-07-08T21:00:00-03:00",
    "venue": "poa",
-   "home": "IRL",
-   "away": "PHI"
+   "home": "PHI",
+   "away": "IRL"
   },
   {
    "no": 49,
-   "stage": "r16",
-   "kickoff": "2027-07-10T16:00:00-03:00",
-   "venue": "rec",
-   "homeLabel": "Winner Group C",
-   "awayLabel": "Runner-up Group D",
-   "groupsReferenced": [
-    "C",
-    "D"
-   ]
-  },
-  {
-   "no": 50,
    "stage": "r16",
    "kickoff": "2027-07-10T20:00:00-03:00",
    "venue": "for",
@@ -1105,6 +1092,18 @@
    "groupsReferenced": [
     "A",
     "B"
+   ]
+  },
+  {
+   "no": 50,
+   "stage": "r16",
+   "kickoff": "2027-07-10T16:00:00-03:00",
+   "venue": "rec",
+   "homeLabel": "Winner Group C",
+   "awayLabel": "Runner-up Group D",
+   "groupsReferenced": [
+    "C",
+    "D"
    ]
   },
   {
@@ -1182,50 +1181,50 @@
   {
    "no": 57,
    "stage": "qf",
-   "kickoff": "2027-07-16T16:00:00-03:00",
-   "venue": "rio",
-   "homeLabel": "Round-of-16 winner (pairing TBC)",
-   "awayLabel": "Round-of-16 winner (pairing TBC)"
+   "kickoff": "2027-07-16T20:00:00-03:00",
+   "venue": "bho",
+   "homeLabel": "Winner Match 49",
+   "awayLabel": "Winner Match 50"
   },
   {
    "no": 58,
    "stage": "qf",
-   "kickoff": "2027-07-16T20:00:00-03:00",
-   "venue": "bho",
-   "homeLabel": "Round-of-16 winner (pairing TBC)",
-   "awayLabel": "Round-of-16 winner (pairing TBC)"
+   "kickoff": "2027-07-16T16:00:00-03:00",
+   "venue": "rio",
+   "homeLabel": "Winner Match 53",
+   "awayLabel": "Winner Match 54"
   },
   {
    "no": 59,
    "stage": "qf",
-   "kickoff": "2027-07-17T13:00:00-03:00",
-   "venue": "sao",
-   "homeLabel": "Round-of-16 winner (pairing TBC)",
-   "awayLabel": "Round-of-16 winner (pairing TBC)"
+   "kickoff": "2027-07-17T17:00:00-03:00",
+   "venue": "for",
+   "homeLabel": "Winner Match 51",
+   "awayLabel": "Winner Match 52"
   },
   {
    "no": 60,
    "stage": "qf",
-   "kickoff": "2027-07-17T17:00:00-03:00",
-   "venue": "for",
-   "homeLabel": "Round-of-16 winner (pairing TBC)",
-   "awayLabel": "Round-of-16 winner (pairing TBC)"
+   "kickoff": "2027-07-17T13:00:00-03:00",
+   "venue": "sao",
+   "homeLabel": "Winner Match 55",
+   "awayLabel": "Winner Match 56"
   },
   {
    "no": 61,
    "stage": "sf",
    "kickoff": "2027-07-20T16:00:00-03:00",
    "venue": "sao",
-   "homeLabel": "Quarter-final winner (pairing TBC)",
-   "awayLabel": "Quarter-final winner (pairing TBC)"
+   "homeLabel": "Winner Match 57",
+   "awayLabel": "Winner Match 58"
   },
   {
    "no": 62,
    "stage": "sf",
    "kickoff": "2027-07-21T16:00:00-03:00",
    "venue": "rio",
-   "homeLabel": "Quarter-final winner (pairing TBC)",
-   "awayLabel": "Quarter-final winner (pairing TBC)"
+   "homeLabel": "Winner Match 59",
+   "awayLabel": "Winner Match 60"
   },
   {
    "no": 63,

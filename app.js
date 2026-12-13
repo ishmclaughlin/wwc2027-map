@@ -25,7 +25,7 @@
     set(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) { /* private mode */ } },
   };
 
-  fetch("data/tournament.json?v=5")
+  fetch("data/tournament.json?v=6")
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(init)
     .catch((e) => { $("#match-list").innerHTML = `<p class="empty">Could not load match data (${esc(e.message)}).</p>`; });
@@ -335,6 +335,47 @@
     $("#team-pick").setAttribute("aria-label", t ? `Your team: ${t.name}. Change team` : "Pick the team you follow");
   }
 
+  /* ---------- schedule grid (city rows x date columns, like FIFA's printed schedule) ---------- */
+  function shortSlot(id) { return teams[id] ? id : placeholders[id].contenders.join("/"); }
+  function shortLabel(l) {
+    let m;
+    if ((m = l.match(/^Winner Group ([A-H])$/))) return "1" + m[1];
+    if ((m = l.match(/^Runner-up Group ([A-H])$/))) return "2" + m[1];
+    if ((m = l.match(/^Winner Match (\d+)$/))) return "W" + m[1];
+    if ((m = l.match(/^Loser Match (\d+)$/))) return "L" + m[1];
+    return l;
+  }
+  function renderGrid() {
+    const days = [];
+    for (let d = new Date("2027-06-24T12:00:00Z"); d.toISOString().slice(0, 10) <= "2027-07-25"; d.setUTCDate(d.getUTCDate() + 1)) days.push(d.toISOString().slice(0, 10));
+    const vis = new Set(visible().map((m) => m.no));
+    const anyFilter = state.groups.size + state.venues.size + state.teams.size + state.dates.size > 0;
+    const byCell = {};
+    D.matches.forEach((m) => (byCell[m.venue + bDate(m)] = m));
+    const busy = new Set(D.matches.map(bDate));
+    const head = days.map((iso) => `<th scope="col" class="${busy.has(iso) ? "" : "rest"}${iso > "2027-07-08" ? " kocol" : ""}"><span>${fmtBrDate(iso, { weekday: "short" })}</span><b>${fmtBrDate(iso, { day: "numeric" })}</b><span>${fmtBrDate(iso, { month: "short" })}</span></th>`).join("");
+    const rows = D.venues.slice().sort((a, b) => a.city.localeCompare(b.city)).map((v) => {
+      const cells = days.map((iso) => {
+        const m = byCell[v.id + iso];
+        if (!m) return `<td class="${busy.has(iso) ? "" : "rest"}"></td>`;
+        const tp = timeParts(m), ko = m.stage !== "group";
+        const t = ko ? [shortLabel(m.homeLabel), shortLabel(m.awayLabel)] : [shortSlot(m.home), shortSlot(m.away)];
+        const body = m.stage === "final" ? "FINAL" : m.stage === "bronze" ? "BRONZE" : `${esc(t[0])}<i>v</i>${esc(t[1])}`;
+        const dim = anyFilter && !vis.has(m.no) ? " dim" : "";
+        const label = `Match ${m.no}, ${ko ? STAGE[m.stage] : "Group " + m.group}, ${tp.time} ${tp.zone}, ${ko ? m.homeLabel + " v " + m.awayLabel : (teams[m.home] ? teams[m.home].name : "play-off winner") + " v " + (teams[m.away] ? teams[m.away].name : "play-off winner")}`;
+        return `<td><button type="button" class="gcell${ko ? " gko" : ""}${dim}" data-gno="${m.no}" ${ko ? "" : `style="${gstyle(m.group)}"`} aria-label="${esc(label)}"><span class="gn">${m.no}</span><span class="gt">${esc(tp.time)}</span><span class="gm">${body}</span></button></td>`;
+      }).join("");
+      return `<tr><th scope="row"><b>${esc(v.city)}</b><span>${esc(v.stadium)}</span></th>${cells}</tr>`;
+    }).join("");
+    $("#grid-body").innerHTML = `<table class="sgrid"><thead><tr><th class="corner" scope="col">${state.tz === "brt" ? "Times: BRT" : "Times: your zone"}</th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+    $("#grid-note").textContent = anyFilter ? "Matches outside your current filters are faded." : "Select a match to see it on the map.";
+  }
+  function openGrid() {
+    renderGrid();
+    const dlg = $("#gridview");
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+
   /* ---------- filters UI ---------- */
   function buildFilters() {
     $("#f-group").innerHTML = GROUPS.map((g) =>
@@ -439,6 +480,12 @@
       const b = e.target.closest("[data-city]"); if (!b) return;
       state.teams.clear(); state.groups.clear(); state.dates.clear(); state.venues.clear(); state.venues.add(b.dataset.city);
       setTab("matches"); render();
+    });
+    $("#grid-open").addEventListener("click", openGrid);
+    $("#grid-body").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-gno]"); if (!b) return;
+      $("#gridview").close();
+      showMatch(+b.dataset.gno);
     });
     $("#sheet-close").addEventListener("click", () => { closeSheet(); openVenue = null; markOpen(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) { closeSheet(); openVenue = null; markOpen(); } });

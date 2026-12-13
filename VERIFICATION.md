@@ -1,44 +1,67 @@
-# Data verification (as of 12 December 2026)
+# Data verification
 
-## Sources obtained
+## Schedule: verified against FIFA's PDF (13 December 2026)
 
-| Data | Source attempted | Result |
-|---|---|---|
-| Match schedule | FIFA PDF `FWWC27_Match_Schedule_11_12_2026.pdf` (digitalhub.fifa.com) | **Not obtained.** No PDF in the working folder. `curl` was refused by the build environment's network proxy (host not allowed, HTTP 403). The web-fetch tool was refused by the site (`robots.txt` disallows it). |
-| World ranking (7 Dec 2026) | https://inside.fifa.com/fifa-rankings/world-ranking/women | Attempt 1: page loaded and confirmed the ranking date (7 December 2026), but the table is JavaScript-rendered and returned no rows. |
-| | FIFA news release, [Coca-Cola Women's World Ranking, December 2026](https://inside.fifa.com/news/coca-cola-womens-world-ranking-december-2026-england-jamaica) | Attempt 2: **partial confirmation**: 13 of the 35 teams' ranks are stated and all 13 match the seed (see below). |
-| Stadium capacity | FIFA host-cities page | Returned only page metadata, no capacities. |
-| | [Wikipedia: 2027 FIFA Women's World Cup](https://en.wikipedia.org/wiki/2027_FIFA_Women%27s_World_Cup), Venues section | Capacities taken from here; stored with `capacitySource: "Wikipedia"` and shown as "approx." on the site. |
+Source: **FIFA match schedule PDF, version 6, dated 11 December 2026** (`fwwc2027_match schedule_v6_11122026_EN.pdf`, created 11 Dec 2026 21:02 UTC), supplied by the project owner because the build environment could not download it. Kept locally as `source/FWWC27_Match_Schedule.pdf`, which `.gitignore` keeps out of the repository.
 
-| Airports (city guide, added in v2) | [OurAirports open data](https://ourairports.com/data/) (`airports.csv`, fetched 12 Dec 2026 from its GitHub mirror) | IATA codes, names and coordinates for GIG, SDU, GRU, CGH, BSB, CNF, FOR, POA, REC, SSA. Distances computed, not sourced. |
+Method: the PDF's city-by-date grid was read with `pdftotext -bbox`; each match number was mapped to its host-city row and date column, and its kick-off time and teams read from the same cell. All 64 matches were found, then compared field by field with the seed data. `meta.scheduleVerified` is now `true`.
 
-Flags in `data/tournament.json`: `meta.scheduleVerified = false`, `meta.rankingVerified = false`.
+### Confirmed unchanged (FIFA = seed)
+- **Every date and local kick-off time** of all 64 matches (the seed's US Eastern +1 h conversion was right throughout).
+- **Sweden v Republic of Ireland: 29 June**, 16:00, Salvador (not 28 June).
+- Every group-stage venue except match 26 (below), and every knockout venue and time. Both Fortaleza round-of-16 matches (49 and 55) are in Fortaleza.
+- Group membership and pots.
 
-## Seed values changed
+### Changed to match FIFA
+1. **Match 26, Norway v Haiti/Ghana (2 July, 19:00): venue Recife → Salvador.** This resolves the 7-match minimum: Salvador now has 7 matches and Recife 7 (Fortaleza 9). The seed's guess that a Fortaleza round-of-16 match had moved was wrong.
+2. **Match numbers 1–64** replaced the provisional kick-off-order numbers. 30 group matches and 6 knockout matches got a different number (e.g. Korea DPR v play-off A is match 2, Colombia v Denmark match 3; round of 16: 49 = 1A v 2B in Fortaleza, 50 = 1C v 2D in Recife; quarter-finals 57 = Belo Horizonte, 58 = Rio, 59 = Fortaleza, 60 = São Paulo).
+3. **Quarter-final and semi-final pairings** (were "TBC"): QF 57 = W49 v W50, 58 = W53 v W54, 59 = W51 v W52, 60 = W55 v W56; SF 61 = W57 v W58 (São Paulo, 20 July), 62 = W59 v W60 (Rio, 21 July). Bronze final (63) and final (64) carry no teams in the PDF; they are shown as losers / winners of 61 and 62.
+4. **Team order (first-named team) in 25 matches**:
+   - Match 3: team order DEN v COL -> COL v DEN
+   - Match 8: team order CHN v CAN -> CAN v CHN
+   - Match 10: team order NOR v KOR -> KOR v NOR
+   - Match 14: team order MEX v JPN -> JPN v MEX
+   - Match 16: team order SWE v IRL -> IRL v SWE
+   - Match 17: team order NZL v PO_A -> PO_A v NZL
+   - Match 19: team order COL v ENG -> ENG v COL
+   - Match 21: team order AUS v ARG -> ARG v AUS
+   - Match 23: team order CHN v PO_D -> PO_D v CHN
+   - Match 25: team order KOR v GER -> GER v KOR
+   - Match 27: team order ISL v JAM -> JAM v ISL
+   - Match 29: team order MEX v ALG -> ALG v MEX
+   - Match 32: team order IRL v USA -> USA v IRL
+   - Match 33: team order PRK v NZL -> NZL v PRK
+   - Match 34: team order BRA v PO_A -> PO_A v BRA
+   - Match 35: team order COL v MAR -> MAR v COL
+   - Match 36: team order ENG v DEN -> DEN v ENG
+   - Match 39: team order CAN v PO_D -> PO_D v CAN
+   - Match 40: team order ITA v CHN -> CHN v ITA
+   - Match 41: team order KOR v PO_E -> PO_E v KOR
+   - Match 42: team order GER v NOR -> NOR v GER
+   - Match 45: team order NED v MEX -> MEX v NED
+   - Match 46: team order JPN v ALG -> ALG v JPN
+   - Match 47: team order USA v SWE -> SWE v USA
+   - Match 48: team order IRL v PHI -> PHI v IRL
+5. **Recife stadium name: "Arena Pernambuco" → "Arena de Pernambuco"** (FIFA's spelling; the old name kept as "also known as").
+6. **Korea DPR → "DPR Korea"**, the name FIFA's PDF legend uses.
 
-**None.** Without FIFA's PDF there was no authoritative source to correct the seed against, so the seed schedule is published as supplied.
+Matchdays were recomputed from the FIFA dates (unchanged in practice).
 
-## Values added that were not in the seed
+## Rankings (7 December 2026)
 
-- **Match numbers 1–64** are provisional: assigned in kick-off order (ties in seed order), group stage 1–48, round of 16 49–56, quarter-finals 57–60, semi-finals 61–62, bronze final 63, final 64. `meta.matchNumbersProvisional = true`. FIFA's numbering may differ.
-- **Matchday 1/2/3** is derived: a match's matchday is the slot's 1st/2nd/3rd group game.
-- **Venue capacities** from Wikipedia (see above). Wikipedia lists São Paulo's stadium as "Arena Corinthians"; FIFA naming per seed ("Arena Itaquera", aka "Neo Química Arena") was kept.
+| Source | Result |
+|---|---|
+| https://inside.fifa.com/fifa-rankings/world-ranking/women | Confirmed the ranking date; the table loads with JavaScript and returned no rows. |
+| [FIFA news release, December 2026 ranking](https://inside.fifa.com/news/coca-cola-womens-world-ranking-december-2026-england-jamaica) | 13 of 35 ranks stated; all match the seed: Spain 1, England 2, Germany 3, USA 4, Netherlands 9, Sweden 10, Denmark 11, Republic of Ireland 17, Jamaica 35, Haiti 45, South Africa 49, Ghana 55, Malawi 99. |
 
-## Rankings confirmed from FIFA's December 2026 release
+`meta.rankingVerified` stays `false`; the 22 other ranks are from the seed.
 
-Spain 1, England 2, Germany 3, USA 4, Netherlands 9, Sweden 10, Denmark 11, Republic of Ireland 17, Jamaica 35, Haiti 45, South Africa 49, Ghana 55, Malawi 99. All equal the seed.
+## Capacities and airports
 
-## Left unverified
+- Capacities: FIFA's host-cities page returned no data; figures are from [Wikipedia](https://en.wikipedia.org/wiki/2027_FIFA_Women%27s_World_Cup) (`capacitySource: "Wikipedia"`, shown as "approx.").
+- Airports: IATA codes, names and coordinates from [OurAirports open data](https://ourairports.com/data/); straight-line distances are computed.
 
-1. **Every kick-off time** except the opener (Brazil v New Zealand, 24 June, 16:00 BRT, confirmed by FIFA release per the brief). Seed times were converted from US Eastern (+1 h).
-2. **Sweden v Republic of Ireland, Salvador**: kept on **29 June** (seed). FIFA's August schedule version had this slot on 28 June; not resolved.
-3. **Host-city minimum**: the seed gives Salvador **6** matches (Fortaleza 9). FIFA states every host city stages at least 7, so one of the two Fortaleza round-of-16 matches (10 July 20:00 or 13 July 14:00) is probably in Salvador. Left as in the seed; `scripts/validate.mjs` reports this as a warning while `scheduleVerified` is false.
-4. **Team order** within each fixture (taken from the seed, not FIFA).
-5. **Match numbers** (provisional, see above) and **quarter-final / semi-final pairings** (shown as "Round-of-16 winner (pairing TBC)" / "Quarter-final winner (pairing TBC)").
-6. **Stadium names** as FIFA prints them in the PDF (seed names used).
-7. **Rankings** of the 22 teams not named in FIFA's release: Brazil, New Zealand, Korea DPR, Austria, El Salvador, Morocco, Colombia, Australia, Argentina, Canada, China PR, Italy, Venezuela, Korea Republic, Norway, France, Iceland, Cameroon, Japan, Mexico, Algeria, Philippines.
-8. **Capacities** are Wikipedia figures, not FIFA's tournament capacities.
-
-## To complete verification later
-
-Drop `FWWC27_Match_Schedule.pdf` into `source/`, check each match against it, edit `data/tournament.json`, set `meta.scheduleVerified` to `true`, and run `node scripts/validate.mjs` (with `scheduleVerified: true` the 7-match minimum becomes a hard failure).
+## Still unverified
+- 22 of the 35 world-ranking positions (see above).
+- Stadium capacities (Wikipedia, not FIFA).
+- FIFA notes that all kick-off times are subject to change.
